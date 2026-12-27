@@ -26,7 +26,7 @@ window.PANTINI = [
 
 (function () {
   'use strict';
-  var KOPA = 666, P = window.PANTINI, i = 0, $ = function (x) { return document.getElementById(x); };
+  var KOPA = 66.6, sk = function (x) { return String(Math.round(x * 10) / 10).replace('.', ','); }, P = window.PANTINI, i = 0, $ = function (x) { return document.getElementById(x); };
   function rada(virziens) {
     var p = P[i], l = $('pants');
     l.lang = p.valoda; l.replaceChildren();
@@ -34,11 +34,11 @@ window.PANTINI = [
     var t = document.createElement('p');
     p.rindas.forEach(function (r) { var s = document.createElement('span'); s.textContent = r; t.append(s); });
     l.append(t);
-    $('lappuse').textContent = (i + 1) + '. lappuse no ' + KOPA;
+    $('lappuse').textContent = (i + 1) + '. lappuse no ' + sk(KOPA);
     $('lpp-atpakal').disabled = i === 0;
     $('lpp-talak').disabled = i === P.length - 1;
     $('lpp-beigas').style.visibility = i === P.length - 1 ? '' : 'hidden';
-    $('lpp-beigas').textContent = 'Pārējās ' + (KOPA - P.length) + ' lappuses vēl top.';
+    $('lpp-beigas').textContent = 'Pārējās ' + sk(KOPA - P.length) + ' lappuses vēl top.';
     if (virziens) { var k = virziens > 0 ? 'uz-prieksu' : 'uz-atpakal'; l.className = 'pants'; void l.offsetWidth; l.className = 'pants ' + k; }
   }
   function skir(d) { var n = i + d; if (n < 0 || n >= P.length) return; i = n; rada(d); }
