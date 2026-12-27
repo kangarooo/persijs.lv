@@ -41,11 +41,13 @@
     f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.src = 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1' + (sakt ? '&autoplay=1' : '');
-    document.querySelector('.video').replaceChildren(f);
+    var v = document.querySelector('.video'), vecs = v.querySelector('iframe,#video'); if (vecs) vecs.replaceWith(f); else v.prepend(f);
+    // bez API kļūdas nepaziņo, tāpēc pārbauda sīktēlu: privātam video tas ir 120 px plats
+    var i = new Image(); i.onload = function () { if (video[tagad].id === id) i.naturalWidth > 120 ? TV.off() : TV.on(); }; i.onerror = TV.on; i.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
   }
   function rada(i, sakt) {
     if (!video[i]) return;
-    tagad = i; zime();
+    tagad = i; zime(); TV.on();            // rāda traucējumus, līdz video ir gatavs
     if (gatavs) player[sakt ? 'loadVideoById' : 'cueVideoById'](video[i].id);
     else { player = null; ramis(video[i].id, sakt); }
   }
@@ -59,7 +61,10 @@
     var p = new YT.Player('video', {
       width: '100%', height: '100%',
       playerVars: { listType: 'playlist', list: 'UU' + KANALS.slice(2), rel: 0, playsinline: 1 },
-      events: { onReady: function () {
+      events: {
+        onError: function () { TV.on(); },   // privāts, dzēsts vai bloķēts
+        onStateChange: function (e) { if (e.data === 1 || (e.data === 5 && p.getDuration() > 0)) TV.off(); if (e.data !== 3) VECAIS(e.data === 1); },
+        onReady: function () {
         if (!document.querySelector('.video').contains(p.getIframe())) return;
         player = p; gatavs = true;
         var ids = p.getPlaylist() || [], zinami = video.map(function (v) { return v.id; });
@@ -73,7 +78,7 @@
       } }
     });
   };
-  zime();
+  zime(); TV.on();
   var s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';
   s.onerror = function () { if (video[tagad]) ramis(video[tagad].id); };

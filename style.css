@@ -29,6 +29,24 @@ h1,h2,button,figcaption,.nr,.kanals{font-family:Bangers,Impact,sans-serif;font-w
  font-weight:700;font-size:clamp(.8rem,1.75cqw,1.6rem);line-height:1;white-space:nowrap;overflow:hidden}
 .video{position:absolute;left:6.8%;top:11.6%;width:86.4%;aspect-ratio:16/9;background:#000;pointer-events:auto}
 .video iframe,.video>div{width:100%;height:100%;border:0;display:block}
+.dzivs{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;transition:opacity .3s}
+.pults .maza{font-size:1.05rem;align-self:center;border-width:3px;box-shadow:3px 3px 0 var(--tinte)}
+/* vecā TV izskats atskaņošanas laikā */
+.video{overflow:hidden}
+.plevis{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.42)),repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.plevis i{position:absolute;left:0;right:0;height:16%;top:-20%;background:linear-gradient(transparent,rgba(255,255,255,.07),transparent);animation:rinda 7s linear infinite}
+@keyframes rinda{to{top:110%}}
+.vecs .plevis{opacity:1}.vecs iframe{filter:contrast(1.08) saturate(.78) sepia(.14)}
+.video:hover .plevis{opacity:0}.video:hover iframe{filter:none}
+.r1 iframe{animation:r1 .5s steps(6)}.r2 iframe{animation:r2 .6s}.r3 iframe{animation:r3 .45s steps(5)}
+.video:hover iframe{animation:none}
+@keyframes r1{20%{transform:translateX(-3%) skewX(3deg)}40%{transform:translateX(2.5%) skewX(-4deg)}60%{transform:translateX(-1%)}80%{transform:translateX(1.5%) skewX(2deg)}}
+@keyframes r2{30%{transform:translateY(-14%)}45%{transform:translateY(9%)}65%{transform:translateY(-3%)}}
+@keyframes r3{25%{transform:scale(1.05,.94) translateX(2%)}50%{transform:scale(.98,1.06) skewX(-3deg)}75%{transform:translateX(-2%)}}
+.tv{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;cursor:pointer;z-index:1}
+.tv[hidden],.tv-skana[hidden]{display:none}
+.bez-signala iframe{visibility:hidden}
+.tv-skana{position:absolute;z-index:2;right:2%;top:3%;font-size:clamp(.8rem,1.5cqw,1.15rem);border-width:3px;padding:.4em .55em .3em;box-shadow:none;opacity:.85}
 h1{margin:0;position:absolute;inset:0;z-index:4;pointer-events:none;color:var(--balts);font-size:10.4cqw;line-height:1}
 h1 span{position:absolute;top:2.2cqw;-webkit-text-stroke:.09em var(--tinte);paint-order:stroke fill;text-shadow:.05em .06em 0 var(--tinte);padding:.05em}
 h1 i{font-style:normal;display:inline-block;will-change:transform}
@@ -81,8 +99,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition:translate .25s ease-out}
 .logi{position:absolute;inset:0;z-index:2;display:none;pointer-events:none}
 [data-tema=resnais] .logi{display:block}
-.logi i{position:absolute;left:21.9%;top:28.9%;width:9%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,#ffb52e,transparent 68%);animation:mirgo 3.7s infinite}
-.logi i+i{left:14.3%;top:57%;width:14%;animation-duration:5.3s}
+.logi i{position:absolute;left:15.7%;top:29.6%;width:9%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,#ffb52e,transparent 68%);animation:mirgo 3.7s infinite}
+.logi i+i{left:10.5%;top:57%;width:14%;animation-duration:5.3s}
 @keyframes mirgo{0%,100%{opacity:.55}12%{opacity:.8}18%{opacity:.35}25%{opacity:.7}60%{opacity:.5}66%{opacity:.85}}
 .dreb .aina{animation:dreb .38s linear}
 @keyframes dreb{20%{transform:translate(-5px,3px) rotate(-.4deg)}40%{transform:translate(6px,-3px) rotate(.4deg)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}

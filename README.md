@@ -29,6 +29,10 @@ Melnā blociņa pantiņi ir failā `pantini.js`, katrs ieraksts ir viena lappuse
 
 `iphone.html` ir humora lapa ar recepti un dāvanas nodokļa kalkulatoru. Likmes un robežas ir faila `kalkulators.js` sākumā. Tās jāpārbauda katru gadu.
 
+## Televizors bez raidījuma
+
+Ja video ir privāts, dzēsts vai bloķēts, `tv.js` ekrānā rāda televizora traucējumus. Kad video atkal ir pieejams, tas parādās pats.
+
 ## Tiesības
 
 Video un stāsti pieder Persijam Ģedertam. Kanālā norādīts, ka tos izmantot vietnēs drīkst tikai ar viņa rakstisku piekrišanu, tāpēc pirms publicēšanas tā jāsaņem. Lapā video netiek kopēti, tie atskaņojas YouTube atskaņotājā.
