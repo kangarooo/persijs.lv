@@ -1,0 +1,19 @@
+name: Atjauno video sarakstu
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atjauno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/atjauno.py
+      - run: |
+          git diff --quiet videos.js && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Jauns video sarakstā" videos.js
+          git push

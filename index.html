@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="lv" data-tema="muskulotais">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persijs Ģederts: stāsti</title>
+<meta name="description" content="Persija Ģederta video stāsti. Komiksa varonis tur rokās ekrānu, un tajā vienmēr ir jaunākais stāsts.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f7941d">
+<meta property="og:title" content="Persijs Ģederts: stāsti">
+<meta property="og:description" content="Jaunākais stāsts vienmēr ekrānā.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/ikona.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bangers-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+/* Tēma pirms zīmēšanas, lai lapa nemirgo */
+(function(){var t=new URLSearchParams(location.search).get('tema');
+try{t=t||localStorage.getItem('tema')}catch(e){}
+if(t==='resnais')document.documentElement.dataset.tema=t})();
+</script>
+</head>
+<body>
+<main>
+  <section class="kadrs skatuve" aria-label="Video ekrāns">
+    <h1><span>Persijs</span> <span>Ģederts</span></h1>
+    <div class="aina" id="aina">
+      <img class="varonis m" src="img/persijs-muskulotais.webp" width="1920" height="1072" alt="Komiksa zīmējums: muskuļots, bārdains Persijs tur rokās lielu ekrānu">
+      <img class="varonis r" src="img/persijs-resnais.webp" width="1920" height="1072" alt="Komiksa zīmējums: resns, omulīgs Persijs adītā džemperī tur rokās lielu ekrānu">
+      <div class="ekrans">
+        <p class="ekrana-josla" id="josla" aria-live="polite"></p>
+        <div class="video"><div id="video"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="vadiba">
+    <div class="pults">
+      <button type="button" id="ieprieksejais">Iepriekšējais stāsts</button>
+      <button type="button" id="nakamais">Nākamais stāsts</button>
+    </div>
+    <fieldset class="temas">
+      <legend>Kurš tur ekrānu?</legend>
+      <label><input type="radio" name="tema" value="muskulotais"><img src="img/kadrs-seja-muskulotais.webp" alt="" width="900" height="569"><span>Muskuļotais</span></label>
+      <label><input type="radio" name="tema" value="resnais"><img src="img/kadrs-seja-resnais.webp" alt="" width="900" height="569"><span>Resnais</span></label>
+    </fieldset>
+  </div>
+
+  <section class="stasti" aria-labelledby="stasti-v">
+    <h2 id="stasti-v">Izvēlies stāstu</h2>
+    <ol id="saraksts"></ol>
+    <noscript><p>Video saraksts ir <a href="https://www.youtube.com/@persijsgederts-LV/videos">YouTube kanālā</a>.</p></noscript>
+  </section>
+
+  <section class="strips" aria-label="Komikss">
+    <figure class="kadrs">
+      <img class="m" loading="lazy" src="img/kadrs-seja-muskulotais.webp" width="900" height="569" alt="Smaidīga komiksa varoņa seja tuvplānā">
+      <img class="r" loading="lazy" src="img/kadrs-seja-resnais.webp" width="900" height="569" alt="Omulīga, apaļīga komiksa varoņa seja tuvplānā">
+      <figcaption>Vispirms ir doma.</figcaption>
+    </figure>
+    <figure class="kadrs plats">
+      <img loading="lazy" src="img/kadrs-no-ekrana.webp" width="1500" height="837" alt="Varonis zilā kreklā ar latvju rakstu jostu izliecas no ekrāna rāmja">
+      <figcaption>Tad stāstnieks kāpj ārā no ekrāna.</figcaption>
+    </figure>
+    <figure class="kadrs">
+      <img class="m" loading="lazy" src="img/kadrs-roka.webp" width="760" height="1095" alt="Milzīga, muskuļota roka satver ekrānu">
+      <img class="r" loading="lazy" src="img/kadrs-maja.webp" width="760" height="1103" alt="Apsnigusi guļbūve ar siltiem logiem un roka biezā džemperī">
+      <figcaption><span class="m">Ekrāns jātur stingri.</span><span class="r">Ziemas vakarā der garš stāsts.</span></figcaption>
+    </figure>
+  </section>
+</main>
+<footer>
+  <p><a class="kanals" href="https://www.youtube.com/@persijsgederts-LV">Abonē kanālu YouTube</a></p>
+  <p>Video un stāstu autors ir Persijs Ģederts. Bez viņa rakstiskas piekrišanas tos pārpublicēt nedrīkst.</p>
+  <p>Zīmējumi ir komiksa fantāzija, radīti ar mākslīgo intelektu.</p>
+</footer>
+<script src="videos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
