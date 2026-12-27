@@ -29,6 +29,11 @@ window.PASAKUMI = {
   }
   document.querySelectorAll('.lieta').forEach(function (b) { b.onclick = function () { atver(b.dataset.sadala); }; });
   logi.forEach(function (d) {
+    // Augšējā josla: Persija poga uz sākumu vidū, "Aizvērt" labajā malā
+    var j = document.createElement('div'), m = document.createElement('button'); j.className = 'augsa'; m.type = 'button'; m.className = 'majup';
+    m.innerHTML = '<img src="img/persijs-galva.webp" width="260" height="397" alt=""><span>Sākums</span>';
+    m.onclick = function () { d.close(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+    j.append(m, d.querySelector('.aizvert')); d.prepend(j);
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.aizvert')) d.close(); });
     d.addEventListener('close', function () { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); });
   });
