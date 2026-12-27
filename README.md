@@ -21,7 +21,7 @@ Tad atver http://localhost:8000. Ja atver `index.html` tieši no mapes, YouTube 
 
 ## Pasākumi un sarkanā kartīte
 
-Eglīte, melnais blociņš un sarkanā aploksne atver sadaļas (`#eglites`, `#blocins`, `#kartite`). Pasākumu datumu, vietu, cenu, aprakstu un biļešu saiti ieraksta faila `sadalas.js` sākumā.
+Eglīte, melnais blociņš, sarkanā aploksne un kafijas krūze atver sadaļas (`#eglites`, `#blocins`, `#kartite`, `#kafija`). Pasākumu datumu, vietu, cenu, aprakstu un biļešu saiti ieraksta faila `sadalas.js` sākumā.
 
 Melnā blociņa pantiņi ir failā `pantini.js`, katrs ieraksts ir viena lappuse.
 

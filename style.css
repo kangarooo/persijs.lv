@@ -147,9 +147,9 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 @media (max-width:1000px){.loto{flex-wrap:wrap;padding-bottom:34px}}
 
 /* Lietas sānos un to sadaļas */
-.scena{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;grid-template-areas:"e s k" "b s k";gap:18px var(--sprauga);align-items:center;width:min(100%,1520px);margin-inline:auto}
+.scena{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;grid-template-areas:"e s k" "b s c";gap:18px var(--sprauga);align-items:center;width:min(100%,1520px);margin-inline:auto}
 .scena .skatuve{grid-area:s;min-width:0}
-.l1{grid-area:e}.l2{grid-area:b}.l3{grid-area:k}
+.l1{grid-area:e}.l2{grid-area:b}.l3{grid-area:k}.l4{grid-area:c}
 .lieta{background:none;border:0;box-shadow:none;padding:0;width:100%;display:grid;justify-items:center;gap:8px;font-size:1.35rem;line-height:1.05;text-align:center}
 .lieta svg{width:min(100%,136px);height:auto;filter:drop-shadow(5px 5px 0 #000);transition:transform .2s}
 .lieta.l2 svg{width:min(100%,118px)}
@@ -186,6 +186,16 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 @keyframes puf{30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.08)}}
 .s-eglites .attels{--a:#0d4f63;--b:#136a80;background:repeating-conic-gradient(var(--a) 0 10deg,var(--b) 10deg 20deg)!important}
 [data-forma=palma] .attels{--a:#39b8e0;--b:#63cdec}[data-forma=kaktuss] .attels{--a:#f9a94b;--b:#fdbd6d}[data-forma=saldejums] .attels{--a:#b48be8;--b:#c6a5f0}
+/* Kopi Luwak */
+[data-solis="0"] .k0,[data-solis="1"] .k1,[data-solis="2"] .k2,[data-solis="3"] .k3,[data-solis="4"] .k4,[data-solis="5"] .k5{opacity:1;transform:none;pointer-events:auto}
+.s-kafija .attels{--a:#7a4a22;--b:#8f5a2c;background:repeating-conic-gradient(var(--a) 0 10deg,var(--b) 10deg 20deg)}
+[data-solis="1"] .attels{--a:#173a5e;--b:#1f4a75}[data-solis="2"] .attels{--a:#f9a94b;--b:#fdbd6d}[data-solis="3"] .attels{--a:#d3122a;--b:#e2384d}
+[data-solis="4"] .attels{--a:#5f9e3a;--b:#74b34c}[data-solis="5"] .attels{--a:#39b8e0;--b:#63cdec}
+.kafijas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.kafijas button{font-size:1.35rem;box-shadow:none}.kafijas [aria-pressed=true]{background:#000!important;color:#fff}
+.solis{border:5px solid #000;background:#ffe45c;padding:14px 18px;margin-bottom:20px;min-height:158px}
+.solis b{display:block;font:400 1.8rem/1.2 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.tvaiks{animation:tvaiks 2.4s ease-in-out infinite alternate}@keyframes tvaiks{from{transform:translateY(4px);opacity:.75}to{transform:translateY(-5px)}}
+.lieta.l4 svg{width:min(100%,124px)}
 .s-blocins{border-radius:18px;background:#1d1d22;border-width:0;padding:18px 18px 18px 40px}
 .s-blocins[open]{grid-template-columns:1fr 1.05fr;width:min(1080px,calc(100vw - 24px))}
 .s-blocins .saturs{align-self:stretch;min-height:560px;padding-left:84px;color:#000;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);line-height:35px;border-radius:0 10px 10px 0}
@@ -209,7 +219,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 @keyframes nak{from{transform:translateY(190px)}}
 
 @media (max-width:1000px){
- .scena{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"s s s" "e b k";align-items:end}
+ .scena{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"s s s s" "e b k c";align-items:end}
  .lieta{font-size:1.15rem}.lieta svg{width:min(80%,110px)}.lieta.l2 svg{width:min(72%,98px)}
 }
 @media (max-width:860px){.s-blocins[open]{grid-template-columns:1fr}.s-blocins .saturs{min-height:0}.s-blocins .lapa2{border-left:0;border-top:3px solid #000;padding:20px 16px 20px 74px;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px)}.skirt{margin-left:-58px}}
@@ -217,7 +227,8 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  .sadala[open]{grid-template-columns:1fr}.s-blocins{padding:10px 10px 10px 20px}.s-blocins .saturs{padding-left:74px;padding-right:16px}
  .attels{min-height:0;border-right:0;border-bottom:6px solid var(--tinte);padding:20px}.s-eglites .attels svg{width:170px}
  .s-kartite .attels{height:350px;align-items:start}.s-kartite .attels svg{width:140px;margin-top:136px;left:-44px}.novelejums{margin-left:-144px;top:16px;height:190px;padding:10px;line-height:1.2}.saturs{padding:24px 20px 28px}.s-blocins .saturs{padding-top:70px}
- .lieta{font-size:1rem}.lieta span{border-width:3px}
+ .scena{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "e b" "k c"}.lieta{font-size:1.15rem}.lieta span{border-width:3px}.lieta svg,.lieta.l2 svg,.lieta.l4 svg{width:auto;height:112px}
+ .s-kafija .attels svg{width:170px}.solis{min-height:0}
 }
 
 @media (max-width:760px){

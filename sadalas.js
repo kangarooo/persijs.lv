@@ -53,6 +53,33 @@ window.PASAKUMI = {
   }).observe(egl, { attributes: true, attributeFilter: ['open'] });
   $('#parverst').textContent = NAK.eglite;
 
+  // Kafijas: katram solim ir attēls (k0..k5), virsraksts, teksts un pogas uzraksts
+  var KAFIJAS = {
+    luvaks: { ievads: 'Nāk no Indonēzijas, un pa ceļam līdz krūzei iziet cauri dzīvniekam.',
+      piezime: 'Daudzas civetas šīs kafijas dēļ tur būros, un uzraksts “savvaļas” uz pakas vēl neko nepierāda. Pajautā, no kurienes tā nāk.',
+      soli: [[0, 'Oga', 'Kafijas krūmā nogatavojas sarkana oga.', 'Kas to apēdīs?'],
+        [1, 'Palmu civeta', 'Naktī atnāk palmu civeta un izvēlas pašas gardākās ogas. Jā, tiešām palmu.', 'Un kas notiek tālāk?'],
+        [2, 'Tas, ko visi zina', 'Oga sagremojas, bet pupiņa iznāk otrā galā. To savāc, ļoti kārtīgi nomazgā un izžāvē.', 'Vai to tiešām dzer?'],
+        [3, 'Krūze', 'Pupiņas apgrauzdē, samaļ un uzvāra. Priekā, un labāk nestāsti viesiem uzreiz!', 'Vēlreiz no sākuma']] },
+    liberika: { ievads: 'Reta kafijas suga no Rietumāfrikas. Neviens dzīvnieks šajā stāstā nepiedalās.',
+      piezime: 'Veikalos pārsvarā ir arabika un robusta, tāpēc liberiku nākas pameklēt.',
+      soli: [[4, 'Milzu pupiņa', 'Liberikas pupiņa ir liela un šķība. Blakus tai arabika izskatās pēc mazās māsas.', 'Kur tāda aug?'],
+        [5, 'Kafija ar trepēm', 'Tas nav krūmiņš, bet īsts koks. Bez kopšanas tas izaug tik garš, ka pēc ogām jākāpj ar trepēm.', 'Un kā garšo?'],
+        [3, 'Krūze', 'Smaržo pēc tropu augļiem, bieži to salīdzina ar džekfrūtu. Stipra, dūmakaina un nevienam nav vienaldzīga.', 'Vēlreiz no sākuma']] }
+  };
+  var kaf = $('#kafija'), kn = 0;
+  function solis(n) {
+    var k = KAFIJAS[kaf.dataset.kafija], s = k.soli[kn = n], z = $('.koks', kaf);
+    kaf.dataset.solis = s[0]; $('#k-virsraksts').textContent = s[1]; $('#k-teksts').textContent = s[2]; $('#k-talak').textContent = s[3];
+    $('#k-ievads').textContent = k.ievads; $('#k-piezime').textContent = k.piezime;
+    kaf.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === kaf.dataset.kafija); });
+    z.classList.remove('puf'); z.getBoundingClientRect(); z.classList.add('puf');
+  }
+  function talak() { solis((kn + 1) % KAFIJAS[kaf.dataset.kafija].soli.length); }
+  $('#k-talak').onclick = talak; $('.koks', kaf).addEventListener('click', talak);
+  kaf.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { kaf.dataset.kafija = b.dataset.k; solis(0); }; });
+  solis(0);
+
   // Sarkanā aploksne
   var NOVELEJUMI = ['Lai kabatas pilnas un domas vieglas!', 'Lai katrs stāsts beidzas labāk, nekā sākās!', 'Lai veselība turas kā priede!',
     'Lai draugi atnāk paši un paliek ilgi!', 'Lai mazāk steigas un vairāk smieklu!', 'Lai veiksme atrod tavas durvis bez navigācijas!'], n = 0;
