@@ -25,8 +25,9 @@ if(t==='resnais')document.documentElement.dataset.tema=t})();
   <section class="kadrs skatuve" aria-label="Video ekrāns">
     <h1><span>Persijs</span> <span>Ģederts</span></h1>
     <div class="aina" id="aina">
-      <img class="varonis m" src="img/persijs-muskulotais.webp" width="1920" height="1072" alt="Komiksa zīmējums: muskuļots, bārdains Persijs tur rokās lielu ekrānu">
+      <img class="varonis m" src="img/persijs-muskulotais.webp" width="1920" height="1072" alt="Komiksa zīmējums: muskuļots, bārdains Persijs ar tetovējumu 666 uz pleca tur rokās lielu ekrānu">
       <img class="varonis r" src="img/persijs-resnais.webp" width="1920" height="1072" alt="Komiksa zīmējums: omulīgs Persijs adītā džemperī tur rokās lielu ekrānu">
+      <div class="logi" aria-hidden="true"><i></i><i></i></div>
       <div class="ekrans">
         <p class="ekrana-josla" id="josla" aria-live="polite"></p>
         <div class="video"><div id="video"></div></div>
@@ -63,7 +64,7 @@ if(t==='resnais')document.documentElement.dataset.tema=t})();
       <figcaption>Tad stāstnieks kāpj ārā no ekrāna.</figcaption>
     </figure>
     <figure class="kadrs">
-      <img class="m" loading="lazy" src="img/kadrs-roka.webp" width="760" height="1095" alt="Milzīga, muskuļota roka satver ekrānu">
+      <img class="m" loading="lazy" src="img/kadrs-roka.webp" width="760" height="926" alt="Milzīga, muskuļota roka ar tetovējumu 666 satver ekrānu">
       <img class="r" loading="lazy" src="img/kadrs-maja.webp" width="760" height="1103" alt="Apsnigusi guļbūve ar grafiti 666, siltiem logiem un roka biezā džemperī">
       <figcaption><span class="m">Ekrāns jātur stingri.</span><span class="r">Ziemas vakarā der garš stāsts.</span></figcaption>
     </figure>
@@ -72,9 +73,12 @@ if(t==='resnais')document.documentElement.dataset.tema=t})();
 <footer>
   <p><a class="kanals" href="https://www.youtube.com/@persijsgederts-LV">Abonē kanālu YouTube</a></p>
   <p>Video un stāstu autors ir Persijs Ģederts. Bez viņa rakstiskas piekrišanas tos pārpublicēt nedrīkst.</p>
+  <p><button type="button" id="sniega-poga">Izslēgt sniegu</button></p>
   <p>Zīmējumi ir komiksa fantāzija, radīti ar mākslīgo intelektu.</p>
 </footer>
+<canvas id="sniegs" aria-hidden="true"></canvas>
 <script src="videos.js"></script>
 <script src="app.js"></script>
+<script src="efekti.js"></script>
 </body>
 </html>

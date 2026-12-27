@@ -4,6 +4,8 @@ Mājaslapa Persija Ģederta video stāstiem. Komiksa varonis tur rokās ekrānu,
 
 Ir divas tēmas: Seksīgais (muskuļotais) un Omulīgais. Saite `?tema=resnais` uzreiz atver Omulīgo.
 
+Sniegs (`efekti.js`) krīt no simboliem, sakrājas uz kadriem un pogām, un to var notraukt ar peli vai pirkstu. To izslēdz ar pogu lapas apakšā. Ja ierīcē ir ieslēgta samazināta kustība, sniegs un efekti sākumā ir izslēgti.
+
 ## Palaist
 
 Tā ir statiska HTML lapa bez būvēšanas.

@@ -71,6 +71,29 @@ footer p{margin:0 auto 10px;max-width:62ch}
 .kanals{display:inline-block;font-size:2rem;line-height:1;padding:.5em .7em .42em;background:var(--lapa);color:var(--tinte);text-decoration:none;margin-bottom:10px}
 .kanals:hover{background:var(--balts)}
 
+/* Efekti */
+#sniegs{position:fixed;inset:0;z-index:50;pointer-events:none}
+#sniega-poga{font-size:1.2rem;border-color:var(--balts);background:var(--tinte);color:var(--balts);box-shadow:none}
+#sniega-poga:hover{background:var(--balts);color:var(--tinte)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--punkti) 46%,transparent 49%) 0 0/14px 14px;
+ background-attachment:scroll;-webkit-mask:radial-gradient(circle 190px at var(--mx,-300px) var(--my,-300px),#000 20%,transparent);mask:radial-gradient(circle 190px at var(--mx,-300px) var(--my,-300px),#000 20%,transparent)}
+h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition:translate .25s ease-out}
+.logi{position:absolute;inset:0;z-index:2;display:none;pointer-events:none}
+[data-tema=resnais] .logi{display:block}
+.logi i{position:absolute;left:21.9%;top:28.9%;width:9%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,#ffb52e,transparent 68%);animation:mirgo 3.7s infinite}
+.logi i+i{left:14.3%;top:57%;width:14%;animation-duration:5.3s}
+@keyframes mirgo{0%,100%{opacity:.55}12%{opacity:.8}18%{opacity:.35}25%{opacity:.7}60%{opacity:.5}66%{opacity:.85}}
+.dreb .aina{animation:dreb .38s linear}
+@keyframes dreb{20%{transform:translate(-5px,3px) rotate(-.4deg)}40%{transform:translate(6px,-3px) rotate(.4deg)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+.stasts:hover .nr{animation:lec .4s}
+@keyframes lec{35%{transform:scale(1.25) rotate(-9deg)}70%{transform:scale(.95) rotate(4deg)}}
+.bums{position:fixed;z-index:60;width:0;height:0;pointer-events:none;animation:bums .75s both}
+.bums::before,.bums::after{content:"";position:absolute;left:-105px;top:-78px;width:210px;height:156px;background:#000;
+ clip-path:polygon(50% 0,59% 21%,78% 6%,76% 28%,100% 24%,84% 44%,100% 62%,78% 64%,82% 90%,61% 76%,50% 100%,40% 77%,19% 92%,23% 66%,0 64%,16% 46%,1% 25%,25% 29%,21% 7%,41% 21%)}
+.bums::after{background:#ffe45c;scale:.88}
+.bums span{position:absolute;z-index:1;translate:-50% -50%;font:2.5rem/1 Bangers,Impact,sans-serif;color:#e0222b;-webkit-text-stroke:5px #000;paint-order:stroke fill;white-space:nowrap}
+@keyframes bums{0%{transform:scale(.2) rotate(-18deg)}25%{transform:scale(1.15) rotate(-6deg)}40%,75%{transform:rotate(-8deg);opacity:1}100%{transform:scale(1.1) rotate(-8deg);opacity:0}}
+
 @media (max-width:760px){
  /* Telefonā zīmējums pietuvināts, lai video ir pēc iespējas liels */
  .skatuve{width:100%;min-width:0}
