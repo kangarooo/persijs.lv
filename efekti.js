@@ -175,6 +175,43 @@
     });
   }, { passive: true });
 
+  // Virsraksta burti atsperas prom no peles un salecas atpakaļ
+  var h1 = $('h1'), burti = [], kustiba = 0, px = -9999, py = -9999;
+  if (h1) {
+    h1.setAttribute('aria-label', h1.textContent.trim().replace(/\s+/g, ' '));
+    h1.querySelectorAll('span').forEach(function (v) {
+      v.setAttribute('aria-hidden', 'true');
+      var t = v.textContent; v.textContent = '';
+      t.split('').forEach(function (z) { var b = document.createElement('i'); b.textContent = z; v.append(b); burti.push({ el: b, x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, p: Math.random() < .5 ? -1 : 1 }); });
+    });
+    var meri = function () {                 // burtu miera vietas lapā
+      burti.forEach(function (b) { b.el.style.transform = ''; });
+      burti.forEach(function (b) { var r = b.el.getBoundingClientRect(); b.cx = r.left + scrollX + r.width / 2; b.cy = r.top + scrollY + r.height / 2; b.h = r.height; });
+    };
+    var burtuSolis = function () {
+      var dzivs = false;
+      burti.forEach(function (b) {
+        var dx = b.cx - scrollX - px, dy = b.cy - scrollY - py, d = Math.hypot(dx, dy) || 1, R = b.h * 1.15, f = Math.max(0, 1 - d / R);
+        var mx = dx / d * f * b.h * .15, my = dy / d * f * b.h * .3 - f * b.h * .22, mr = f * 20 * (dx < 0 ? -1 : 1), ms = f * .3;
+        b.vx = (b.vx + (mx - b.x) * .16) * .8; b.vy = (b.vy + (my - b.y) * .16) * .8; b.vr = (b.vr + (mr - b.r) * .16) * .82; b.vs = (b.vs + (ms - b.s) * .16) * .8;
+        b.x += b.vx; b.y += b.vy; b.r += b.vr; b.s += b.vs;
+        if (f || Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.r) + Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) > .08) dzivs = true;
+        else b.x = b.y = b.r = b.s = 0;
+        b.el.style.transform = b.x || b.y || b.r || b.s ? 'translate(' + b.x.toFixed(2) + 'px,' + b.y.toFixed(2) + 'px) rotate(' + b.r.toFixed(2) + 'deg) scale(' + (1 + b.s).toFixed(3) + ')' : '';
+      });
+      kustiba = dzivs ? requestAnimationFrame(burtuSolis) : 0;
+    };
+    var skar = function (x, y) {
+      px = x; py = y; if (kustiba) return;
+      meri(); if (burti.some(function (b) { return Math.hypot(b.cx - scrollX - x, b.cy - scrollY - y) < b.h * 1.15; })) kustiba = requestAnimationFrame(burtuSolis);
+    };
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') skar(e.clientX, e.clientY); }, { passive: true });
+    addEventListener('touchstart', function (e) { skar(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    addEventListener('touchmove', function (e) { skar(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    addEventListener('touchend', function () { px = py = -9999; }, { passive: true });
+    document.addEventListener('mouseleave', function () { px = py = -9999; });
+  }
+
   // Klikšķis: uz pogām pēc kārtas viens vārds no POGAS, citur parastie komiksa vārdi
   var VARDI = ['Bums!', 'Oho!', 'Blīkš!', 'Krakš!', 'Švirkt!', 'Bladāc!'], POGAS = ['No', 'woman', 'no', 'cry'], nr = 0, pr = 0;
   function spradziens(x, y, vards, klase) {
