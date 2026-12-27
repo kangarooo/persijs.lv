@@ -30,7 +30,7 @@ h1,h2,button,figcaption,.nr,.kanals{font-family:Bangers,Impact,sans-serif;font-w
 .video{position:absolute;left:6.8%;top:11.6%;width:86.4%;aspect-ratio:16/9;background:#000;pointer-events:auto}
 .video iframe,.video>div{width:100%;height:100%;border:0;display:block}
 .dzivs{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;transition:opacity .3s}
-.pults .maza{font-size:1.05rem;align-self:center;border-width:3px;box-shadow:3px 3px 0 var(--tinte)}
+.vadiba .maza{font-size:1.05rem;align-self:center;border-width:3px;box-shadow:3px 3px 0 var(--tinte)}
 /* vecā TV izskats atskaņošanas laikā */
 .video{overflow:hidden}
 .plevis{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.42)),repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
@@ -53,14 +53,12 @@ h1 i{font-style:normal;display:inline-block;will-change:transform}
 h1 span:first-child{left:3cqw;transform:rotate(-5deg)}
 h1 span:last-child{right:3cqw;transform:rotate(5deg)}
 
-.vadiba{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:center;align-items:center}
-.pults{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.vadiba{grid-area:v;display:grid;grid-template-columns:132px 1fr auto 1fr 132px;gap:14px;align-items:center;justify-items:center}
+.vadiba #ieprieksejais{justify-self:end}.vadiba #nakamais{justify-self:start}
 button{font-size:1.6rem;line-height:1;padding:.55em .8em .5em;border:4px solid var(--tinte);background:var(--balts);color:var(--tinte);box-shadow:5px 5px 0 var(--tinte);cursor:pointer}
 button:hover:not(:disabled){background:var(--gaiss)}
 button:active:not(:disabled){transform:translate(5px,5px);box-shadow:none}
 button:disabled{opacity:.45;box-shadow:none;cursor:default}
-.temas{border:0;margin:0;padding:0;display:flex;gap:14px;align-items:center}
-.temas legend{float:left;font-weight:700;margin-right:6px}
 .temas label{position:relative;display:block;width:132px;border:4px solid var(--tinte);background:var(--balts);cursor:pointer;text-align:center;font-weight:700;line-height:1.7}
 .temas img{display:block;width:100%;height:62px;object-fit:cover;object-position:50% 45%;filter:grayscale(1)}
 .temas input{position:absolute;opacity:0}
@@ -163,11 +161,11 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .loto small{position:absolute;right:20px;bottom:11px;font:700 .8rem/1 Grandstander,sans-serif;background:#000;padding:3px 6px}
 .loto:hover .loto-poga{background:#ffe45c}
 .loto:hover .bumbas i{animation:lec .45s}.loto:hover .bumbas i:nth-of-type(2n){animation-delay:.07s}.loto:hover .bumbas i:nth-of-type(3n){animation-delay:.14s}
-.sakums .skatuve{width:min(100%,calc((100svh - 300px)*1.79))}
+.sakums .skatuve{width:min(100%,calc((100svh - 345px)*1.79))}
 @media (max-width:1000px){.loto{flex-wrap:wrap;padding-bottom:34px}}
 
 /* Lietas sānos un to sadaļas */
-.scena{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;grid-template-areas:"e s k" "b s c" "o o o";gap:18px var(--sprauga);align-items:center;width:min(100%,1520px);margin-inline:auto}
+.scena{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;grid-template-areas:"e s k" "b s c" ". v ." "o o o";gap:18px var(--sprauga);align-items:center;width:min(100%,1520px);margin-inline:auto}
 .scena .skatuve{grid-area:s;min-width:0}
 .l1{grid-area:e}.l2{grid-area:b}.l3{grid-area:k}.l4{grid-area:c}
 .lieta{background:none;border:0;box-shadow:none;padding:0;width:100%;display:grid;justify-items:center;gap:8px;font-size:1.35rem;line-height:1.05;text-align:center}
@@ -249,7 +247,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  .sadala[open]{grid-template-columns:minmax(0,1fr)}.s-blocins{padding:10px 10px 10px 20px}.s-blocins .saturs{padding-left:74px;padding-right:16px}
  .attels{min-height:0;border-right:0;border-bottom:6px solid var(--tinte);padding:20px}.s-eglites .attels svg{width:170px}
  .s-kartite .attels{height:350px;align-items:start}.s-kartite .attels svg{width:140px;margin-top:136px;left:-44px}.novelejums{margin-left:-144px;top:16px;height:190px;padding:10px;line-height:1.2}.saturs{padding:24px 20px 28px}.s-blocins .saturs{padding-top:70px}
- .scena{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "o o" "e k" "b c"}.lieta{font-size:1.15rem}.lieta .ikona{height:112px}.lieta .vards{min-height:0}
+ .scena{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "v v" "o o" "e k" "b c"}.lieta{font-size:1.15rem}.lieta .ikona{height:112px}.lieta .vards{min-height:0}
  .s-kafija .attels svg{width:170px}.solis{min-height:0}
 }
 
@@ -305,8 +303,8 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  h1{position:static;display:flex;justify-content:center;gap:.22em;font-size:15.4cqw;padding:.12em 0 .06em}
  h1 span{position:static;transform:none!important}
  .ekrana-josla{font-size:.8rem}
- .pults{width:100%;flex-wrap:nowrap}.pults button{flex:1;font-size:1.25rem;padding-inline:.3em}
- .temas{flex-wrap:wrap;justify-content:center}.temas legend{float:none;width:100%;text-align:center;margin:0 0 6px;padding:0}
+ .vadiba{grid-template-columns:repeat(6,1fr);gap:12px 10px}.vadiba button{width:100%;font-size:1.25rem;padding-inline:.3em}.vadiba #ieprieksejais{grid-column:1/4;grid-row:1}.vadiba #nakamais{grid-column:4/7;grid-row:1}
+ .vadiba .kreisais{grid-column:1/3;grid-row:2}.vadiba .labais{grid-column:5/7;grid-row:2}.vadiba .maza{grid-column:3/5;grid-row:2;font-size:1.05rem}.temas label{width:100%}
  .stasts{min-height:92px}.nr{font-size:3.6rem}
  .strips{grid-template-columns:1fr 1fr;height:auto}.strips .kadrs{aspect-ratio:3/4}.strips .plats{grid-column:1/-1;order:3;aspect-ratio:16/10}
 }
@@ -356,3 +354,6 @@ body.liels .ekrana-josla{inset:0 auto auto 20px;height:74px;width:calc(50vw - 11
 body.liels #sniegs{visibility:hidden}
 .lido-ikona{position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}.lido-ikona svg{width:100%;height:100%;display:block;filter:drop-shadow(5px 5px 0 #000)}
 @media (max-width:760px){.lielak{right:auto;left:50%;translate:-50% 0;bottom:6px;font-size:1.05rem;white-space:nowrap;padding:.4em .6em .3em;border-width:3px;box-shadow:3px 3px 0 #000}body.liels .ekrana-josla{display:none}}
+.vadiba{width:min(100%,calc((100svh - 345px)*1.79));min-width:min(100%,760px);margin-inline:auto}
+@media (min-width:761px) and (max-width:960px){.scena{grid-template-areas:"e s k" "b s c" "v v v" "o o o"}.vadiba{grid-template-columns:104px 1fr auto 1fr 104px;gap:10px}.vadiba button{font-size:1.2rem}.temas label{width:104px}}
+@media (max-width:760px){.vadiba{width:100%;min-width:0}}
