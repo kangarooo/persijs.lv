@@ -53,31 +53,60 @@ window.PASAKUMI = {
   }).observe(egl, { attributes: true, attributeFilter: ['open'] });
   $('#parverst').textContent = NAK.eglite;
 
-  // Kafijas: katram solim ir attēls (k0..k5), virsraksts, teksts un pogas uzraksts
-  var KAFIJAS = {
-    luvaks: { ievads: 'Nāk no Indonēzijas, un pa ceļam līdz krūzei iziet cauri dzīvniekam.',
+  // Kafijas karte. soli: [attēls (k0..k15), virsraksts, teksts, pogas uzraksts]; pēdējā solī poga ved pie nākamās kafijas
+  var KAFIJAS = [
+    { v: 'Kopi Luwak', sirds: 1, ievads: 'Nāk no Indonēzijas, un pa ceļam līdz krūzei iziet cauri dzīvniekam.',
       piezime: 'Daudzas civetas šīs kafijas dēļ tur būros, un uzraksts “savvaļas” uz pakas vēl neko nepierāda. Pajautā, no kurienes tā nāk.',
       soli: [[0, 'Oga', 'Kafijas krūmā nogatavojas sarkana oga.', 'Kas to apēdīs?'],
         [1, 'Palmu civeta', 'Naktī atnāk palmu civeta un izvēlas pašas gardākās ogas. Jā, tiešām palmu.', 'Un kas notiek tālāk?'],
         [2, 'Tas, ko visi zina', 'Oga sagremojas, bet pupiņa iznāk otrā galā. To savāc, ļoti kārtīgi nomazgā un izžāvē.', 'Vai to tiešām dzer?'],
-        [3, 'Krūze', 'Pupiņas apgrauzdē, samaļ un uzvāra. Priekā, un labāk nestāsti viesiem uzreiz!', 'Vēlreiz no sākuma']] },
-    liberika: { ievads: 'Reta kafijas suga no Rietumāfrikas. Neviens dzīvnieks šajā stāstā nepiedalās.',
-      piezime: 'Veikalos pārsvarā ir arabika un robusta, tāpēc liberiku nākas pameklēt.',
+        [3, 'Krūze', 'Pupiņas apgrauzdē, samaļ un uzvāra. Priekā, un labāk nestāsti viesiem uzreiz!']] },
+    { v: 'Liberika', sirds: 1, ievads: 'Reta kafijas suga no Rietumāfrikas. Neviens dzīvnieks šajā stāstā nepiedalās.',
       soli: [[4, 'Milzu pupiņa', 'Liberikas pupiņa ir liela un šķība. Blakus tai arabika izskatās pēc mazās māsas.', 'Kur tāda aug?'],
         [5, 'Kafija ar trepēm', 'Tas nav krūmiņš, bet īsts koks. Bez kopšanas tas izaug tik garš, ka pēc ogām jākāpj ar trepēm.', 'Un kā garšo?'],
-        [3, 'Krūze', 'Smaržo pēc tropu augļiem, bieži to salīdzina ar džekfrūtu. Stipra, dūmakaina un nevienam nav vienaldzīga.', 'Vēlreiz no sākuma']] }
-  };
-  var kaf = $('#kafija'), kn = 0;
+        [3, 'Krūze', 'Smaržo pēc tropu augļiem, bieži to salīdzina ar džekfrūtu.']] },
+    { v: 'Arabika', ievads: 'Pasaulē visvairāk audzētā kafija. Tās dzimtene ir Etiopija.',
+      soli: [[6, 'Smalkā dāma', 'Maiga, saldena un viegli skābena. Aug kalnos un apvainojas par katru salnu.']] },
+    { v: 'Robusta', ievads: 'Izturīga suga no Āfrikas. Bieži slēpjas espreso maisījumos un šķīstošajā kafijā.',
+      soli: [[7, 'Stiprinieks', 'Rūgta, un kofeīna tajā ir apmēram divreiz vairāk nekā arabikā. Pēc trešās krūzes var pacelt ekrānu.']] },
+    { v: 'Ekselsa', ievads: 'Liberikas radiniece no Āfrikas. Botāniķi vēl strīdas, vai tā ir atsevišķa suga.',
+      soli: [[8, 'Mīklainā māsīca', 'Skābena un augļaina. Bieži to pievieno maisījumiem, lai garša kļūtu interesantāka.']] },
+    { v: 'Stenofila', ievads: 'Ļoti reta suga no Rietumāfrikas. Pazuda no acīm uz gadu desmitiem, un tad to atrada no jauna.',
+      soli: [[9, 'Melnās ogas', 'Tās ogas nogatavojas melnas, nevis sarkanas. Pacieš karstumu labāk nekā arabika.']] },
+    { v: 'Jaku putna', ievads: 'Brazīlijas atbilde Kopi Luwak. Šoreiz strādā putns.',
+      soli: [[10, 'Izvēlīgais putns', 'Jaku putns plantācijā nolasa gatavākās ogas. Pārējo jau vari iedomāties.']] },
+    { v: 'Ziloņu', ievads: 'Taizemes kafija, kurai pupiņas vispirms apēd zilonis.',
+      soli: [[11, 'Lielākais kafijas aparāts', 'Zilonis ogas apēd kopā ar pusdienām. Pēc tam kādam ir ļoti jāmeklē.']] },
+    { v: 'Bezkofeīna', ievads: 'Īsta kafija, no kuras kofeīns ir gandrīz viss izņemts.',
+      soli: [[12, 'Kafija, kas ļauj gulēt', 'Mazliet kofeīna tajā tomēr paliek. Der vēliem stāstiem un agriem rītiem.']] },
+    { v: 'Cigoriņu', ievads: 'Nav kafija, bet izliekas ļoti pārliecinoši. To taisa no grauzdētām cigoriņu saknēm.',
+      soli: [[13, 'Zilā puķe no ceļmalas', 'Tumša, rūgtena un bez kofeīna. Ziedus vasarā var redzēt ceļmalā, bet krūzē nonāk sakne. Ņūorleānā to jauc kopā ar īstu kafiju.']] },
+    { v: 'Miežu', ievads: 'Vēl viena neīstā kafija: grauzdēti mieži.', piezime: 'Miežos ir glutēns.',
+      soli: [[14, 'Vārpa krūzē', 'Bez kofeīna un ar maizes garozas garšu. To mierīgi var dzert arī pirms gulētiešanas.']] },
+    { v: 'Ozolzīļu', ievads: 'Seno laiku kafija no grauzdētām ozolzīlēm.', piezime: 'Svaigas zīles ir rūgtas miecvielu dēļ, tāpēc pirms grauzdēšanas tās mērcē vai vāra.',
+      soli: [[15, 'Vāveres noliktava', 'Riekstaina un bez kofeīna. Vienīgā kafija, par kuru jāstrīdas ar vāveri un mežacūku.']] }
+  ];
+  var FONI = [['#7a4a22', '#8f5a2c'], ['#173a5e', '#1f4a75'], ['#f9a94b', '#fdbd6d'], ['#d3122a', '#e2384d'], ['#5f9e3a', '#74b34c'], ['#39b8e0', '#63cdec'],
+    ['#efc04a', '#f6d06f'], ['#d3122a', '#e2384d'], ['#2f8f83', '#3fa596'], ['#e58ab0', '#efa3c2'], ['#5f9e3a', '#74b34c'], ['#f0a35c', '#f6b87d'],
+    ['#3a3f7a', '#494f92'], ['#f6d06f', '#fae092'], ['#4aa3d6', '#67b5e2'], ['#8fae4a', '#a2bf60']];
+  var kaf = $('#kafija'), sar = $('#kafiju-saraksts'), ki = 0, kn = 0;
+  KAFIJAS.forEach(function (k, i) {
+    var b = el('button', k.v); b.type = 'button';
+    if (k.sirds) { var h = el('i', ' ♥'); h.setAttribute('aria-label', ', Persija iecienīta'); b.append(h); }
+    b.onclick = function () { ki = i; solis(0); }; sar.append(b);
+  });
   function solis(n) {
-    var k = KAFIJAS[kaf.dataset.kafija], s = k.soli[kn = n], z = $('.koks', kaf);
-    kaf.dataset.solis = s[0]; $('#k-virsraksts').textContent = s[1]; $('#k-teksts').textContent = s[2]; $('#k-talak').textContent = s[3];
-    $('#k-ievads').textContent = k.ievads; $('#k-piezime').textContent = k.piezime;
-    kaf.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === kaf.dataset.kafija); });
+    var k = KAFIJAS[ki], s = k.soli[kn = n], z = $('.koks', kaf), a = $('.attels', kaf);
+    z.querySelectorAll('.forma').forEach(function (f) { f.classList.toggle('redzama', f.classList.contains('k' + s[0])); });
+    a.style.setProperty('--a', FONI[s[0]][0]); a.style.setProperty('--b', FONI[s[0]][1]);
+    $('#k-virsraksts').textContent = s[1]; $('#k-teksts').textContent = s[2];
+    $('#k-talak').textContent = s[3] || 'Nākamā: ' + KAFIJAS[(ki + 1) % KAFIJAS.length].v;
+    $('#k-ievads').textContent = k.ievads; $('#k-piezime').textContent = k.piezime || ''; $('#k-piezime').hidden = !k.piezime;
+    [].forEach.call(sar.children, function (b, i) { b.setAttribute('aria-pressed', i === ki); if (i === ki) sar.scrollLeft = b.offsetLeft - sar.offsetLeft - 60; });
     z.classList.remove('puf'); z.getBoundingClientRect(); z.classList.add('puf');
   }
-  function talak() { solis((kn + 1) % KAFIJAS[kaf.dataset.kafija].soli.length); }
+  function talak() { if (kn + 1 < KAFIJAS[ki].soli.length) solis(kn + 1); else { ki = (ki + 1) % KAFIJAS.length; solis(0); } }
   $('#k-talak').onclick = talak; $('.koks', kaf).addEventListener('click', talak);
-  kaf.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { kaf.dataset.kafija = b.dataset.k; solis(0); }; });
   solis(0);
 
   // Sarkanā aploksne
