@@ -94,7 +94,37 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .bums span{position:absolute;z-index:1;translate:-50% -50%;font:2.5rem/1 Bangers,Impact,sans-serif;color:#e0222b;-webkit-text-stroke:5px #000;paint-order:stroke fill;white-space:nowrap}
 @keyframes bums{0%{transform:scale(.2) rotate(-18deg)}25%{transform:scale(1.15) rotate(-6deg)}40%,75%{transform:rotate(-8deg);opacity:1}100%{transform:scale(1.1) rotate(-8deg);opacity:0}}
 
+/* iPhone recepte un kalkulators */
+.rezultats{position:absolute;inset:0 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--balts);font-weight:700;font-size:clamp(.75rem,1.9cqw,1.7rem);line-height:1.2}
+.rezultats b{font:400 9.6cqw/1.1 Bangers,Impact,sans-serif;color:#ffe45c;white-space:nowrap}
+.divi{width:min(100%,1320px);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--sprauga);align-items:start}
+.lapina{background:var(--balts);padding:clamp(18px,2.4vw,34px);overflow:visible}
+.lapina h2{font-size:clamp(2rem,3.6vw,3rem)}
+.lapina h3{font-size:1.3rem;line-height:1.2;font-weight:800;margin:1.3em 0 .4em}
+.lapina label{display:block;font-weight:700;margin-bottom:16px}
+.lapina small{display:block;font-weight:500;font-size:.95rem}
+.lapina input,.lapina select{display:block;width:100%;margin-top:4px;padding:.5em .6em;font:700 1.2rem/1.3 Grandstander,sans-serif;border:4px solid var(--tinte);border-radius:0;background:var(--balts);color:var(--tinte)}
+.lapina input:disabled{opacity:.45}
+.lapina :is(input,select):focus-visible{outline:4px solid var(--lapa);outline-offset:0;box-shadow:none}
+.lapina table{width:100%;border-collapse:collapse;margin-top:8px}
+.lapina caption{text-align:left;font-weight:800;font-size:1.3rem}
+.lapina th,.lapina td{padding:.4em 0;border-bottom:2px solid var(--tinte);text-align:left;font-weight:500}
+.lapina td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lapina tr:last-child>*{font-weight:800;font-size:1.25rem;border:0}
+.visiem{font-weight:700;margin:0 0 1em}
+.siks{font-size:.95rem;margin:1.4em 0 0}
+.siks a{color:inherit}
+.lapina ul{margin:0;padding-left:1.2em}.lapina li{margin-bottom:.5em}
+.soli{display:block;list-style:decimal;padding-left:1.4em}
+.soli li::marker{font:400 1.5rem Bangers,Impact,sans-serif;color:var(--tumss)}
+.joks{width:min(100%,1320px);margin:0 auto;padding:.7em 1em;border:5px solid var(--tinte);background:#ffe45c;font-weight:700;text-align:center;font-size:1.2rem}
+.atpakal{text-align:center;margin:0}.atpakal .kanals,.uz-recepti{border:5px solid var(--tinte);background:var(--balts)}
+.atpakal .kanals:hover,.uz-recepti:hover{background:var(--gaiss)}
+.uz-recepti{display:block;width:min(100%,1320px);margin-inline:auto;padding:.45em .7em .4em;color:var(--tinte);text-decoration:none;font:400 clamp(1.5rem,3.2vw,2.6rem)/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em;text-align:center}
+@media (max-width:860px){.divi{grid-template-columns:1fr}}
+
 @media (max-width:760px){
+ .rezultats{inset:0 7%}.rezultats b{font-size:15cqw}
  /* Telefonā zīmējums pietuvināts, lai video ir pēc iespējas liels */
  .skatuve{width:100%;min-width:0}
  .aina{width:186%;margin-left:-43%}

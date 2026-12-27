@@ -17,7 +17,7 @@
   var VIETAS = [
     ['.skatuve', 0, 1, 0, 26], ['.aina', .243, .43, .352, 22], ['.aina', .572, .757, .352, 22],
     ['.pults button', 0, 1, 0, 15], ['.temas label', 0, 1, 0, 15],
-    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16]
+    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.uz-recepti', 0, 1, 0, 18], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
   ];
   function izmers() {
     D = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight;
@@ -134,7 +134,7 @@
       c.globalAlpha = Math.min(1, p.t * 3); c.lineWidth = 3; c.strokeStyle = '#000'; c.strokeText(p.zime, p.x, p.y); c.fillStyle = '#fff'; c.fillText(p.zime, p.x, p.y); c.globalAlpha = 1; return true;
     });
     // video un tā vadība vienmēr paliek brīvi no sniega
-    var r = $('.video').getBoundingClientRect(); c.clearRect(r.left, r.top, r.width, r.height);
+    var v = $('.video,.rezultats'), r = v.getBoundingClientRect(); c.clearRect(r.left, r.top, r.width, r.height);
   }
   function sniegs(ir, saglabat) {
     ieslegts = ir; cancelAnimationFrame(kadrs); poga.textContent = ir ? 'Izslēgt sniegu' : 'Ieslēgt sniegu';
@@ -156,7 +156,7 @@
   document.addEventListener('mouseleave', function () { pele.x = -999; });
   addEventListener('resize', function () { if (ieslegts) izmers(); });
   new ResizeObserver(function () { if (ieslegts) savac(); }).observe(document.body);
-  new MutationObserver(function () { if (ieslegts) savac(); }).observe($('#saraksts'), { childList: true });
+  new MutationObserver(function () { if (ieslegts) savac(); }).observe($('#saraksts') || document.createElement('i'), { childList: true });
 
   var glabats = null; try { glabats = localStorage.getItem('sniegs'); } catch (e) {}
   sniegs(glabats ? glabats === '1' : !mazak.matches, false);
@@ -184,7 +184,7 @@
     document.body.append(b); setTimeout(function () { b.remove(); }, 750);
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a,.video,#sniega-poga') || !e.detail || !e.clientX) return;
+    if (e.target.closest('a,input,select,label,.video,#sniega-poga') || !e.detail || !e.clientX) return;
     spradziens(e.clientX, e.clientY);
   });
 
@@ -195,5 +195,5 @@
       if (m.id.charAt(0) !== '1' && m.id.charAt(0) !== '2') return;
       for (var i = 0; i < m.h.length; i++) { if (m.h[i] > 3 && i % 3 === 0) putinat(m.x + i * S, m.y - m.h[i], 0, -200); m.h[i] = 0; }
     });
-  }).observe($('#josla'), { childList: true, characterData: true, subtree: true });
+  }).observe($('#josla') || document.createElement('i'), { childList: true, characterData: true, subtree: true });
 })();

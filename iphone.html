@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="lv" data-tema="muskulotais">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone Duo recepte un dāvanas nodokļa kalkulators</title>
+<meta name="description" content="Kā tikt pie 2TB iPhone Duo un cik nodokļos jāmaksā, ja to kāds uzdāvina.">
+<meta name="theme-color" content="#f7941d">
+<link rel="icon" href="img/ikona.png">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var t=new URLSearchParams(location.search).get('tema');
+try{t=t||localStorage.getItem('tema')}catch(e){}
+if(t==='resnais')document.documentElement.dataset.tema=t})();
+</script>
+</head>
+<body>
+<main>
+  <section class="kadrs skatuve" aria-label="Nodokļa rezultāts">
+    <h1><span>iPhone</span> <span>recepte</span></h1>
+    <div class="aina">
+      <img class="varonis m" src="img/persijs-muskulotais.webp" width="1920" height="1072" alt="Komiksa zīmējums: muskuļots, bārdains varonis tur rokās lielu ekrānu">
+      <img class="varonis r" src="img/persijs-resnais.webp" width="1920" height="1072" alt="Komiksa zīmējums: omulīgs varonis adītā džemperī tur rokās lielu ekrānu">
+      <div class="logi" aria-hidden="true"><i></i><i></i></div>
+      <div class="ekrans">
+        <output class="rezultats" id="rezultats" for="cena no citas ienakumi" aria-live="polite">
+          <span>Nodoklis par dāvanu</span><b id="nodoklis">628,32 €</b><span id="paskaidro">Saņēmējs maksā 16,2 % no telefona cenas</span>
+        </output>
+      </div>
+    </div>
+  </section>
+
+  <div class="divi">
+    <section class="kadrs lapina" aria-labelledby="k-v">
+      <h2 id="k-v">Cik jāmaksā nodokļos?</h2>
+      <form id="kalk">
+        <label>Dāvanas vērtība, €
+          <input id="cena" type="number" inputmode="decimal" min="0" step="0.01" value="3889"></label>
+        <label>Kas dāvina?
+          <select id="no">
+            <option value="svess">Svešs cilvēks, draugs vai paziņa</option>
+            <option value="tuvs">Laulātais, reģistrēts partneris vai radinieks līdz 3. pakāpei</option>
+            <option value="uznemums">Uzņēmums, biedrība vai nodibinājums</option>
+          </select></label>
+        <label>Citas dāvanas no tā paša cilvēka šogad, €
+          <input id="citas" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+        <label>Tavi pārējie apliekamie ienākumi gadā, €
+          <input id="ienakumi" type="number" inputmode="decimal" min="0" step="1" value="0">
+          <small>Vajadzīgi tikai tad, ja gadā pārsniedz 105 300 €.</small></label>
+      </form>
+      <table>
+        <caption>Aprēķins</caption>
+        <tbody id="rindas"></tbody>
+      </table>
+      <h3>Un ja dāvina visiem?</h3>
+      <label>Cik cilvēkiem?
+        <input id="cilveki" type="number" inputmode="numeric" min="1" step="1" value="100"></label>
+      <p id="visiem" class="visiem" aria-live="polite"></p>
+      <p class="siks">Aprēķins ir orientējošs un neder izlozēm un loterijām, tām ir citi noteikumi. Precīzu atbildi savā gadījumā dod VID. Avoti:
+        <a href="https://vid.gov.lv/lv/media/33191/download?attachment=">VID par neapliekamiem ienākumiem</a>,
+        <a href="https://www.vid.gov.lv/lv/media/27931/download">VID par likmēm</a>,
+        <a href="https://m.likumi.lv/ta/id/56880">likums par IIN</a>. Pārbaudīts 2026. gada 27. decembrī.</p>
+    </section>
+
+    <section class="kadrs lapina recepte" aria-labelledby="r-v">
+      <h2 id="r-v">Recepte: 2TB iPhone Duo</h2>
+      <h3>Sastāvdaļas</h3>
+      <ul>
+        <li>3889 € naudas vai 24 maksājumi pa 162,03 €</li>
+        <li>1 burka ar uzrakstu “Neaiztikt”</li>
+        <li>2 gadi pacietības</li>
+        <li>1 šķipsna veselīgu šaubu</li>
+      </ul>
+      <h3>Pagatavošana</h3>
+      <ol class="soli">
+        <li>Katru dienu ieber burkā 5,33 €. Pēc diviem gadiem sanāks viens telefons.</li>
+        <li>Uz lēnas uguns pārdod veco telefonu. Tas ietaupa dažus mēnešus.</li>
+        <li>Pajautā sev, vai 2TB tiešām vajag. 256GB versija ir par 1500 € lētāka, un garša gandrīz tāda pati.</li>
+        <li>Ja internetā kāds sola telefonu par velti un prasa kartes datus vai “piegādes maksu”, lej visu izlietnē. Tā ir krāpšana.</li>
+        <li>Ja telefonu tiešām uzdāvina draugs, atliec malā <b id="r-nod">628,32 €</b> nodoklim.</li>
+        <li>Nākamajā gadā no 1. marta līdz 1. jūnijam iesniedz VID ienākumu deklarāciju. Pasniedz siltu.</li>
+      </ol>
+      <p class="siks">Cenas: <a href="https://www.tele2.lv/telefoni/iphone-duo-2tb/">Tele2</a>, 2026. gada decembris.</p>
+    </section>
+  </div>
+  <p class="joks">Šī ir humora lapa, nevis izloze. Te neviens telefonus nedala un nekādus datus neprasa.</p>
+  <p class="atpakal"><a class="kanals" href="./">Atpakaļ pie stāstiem</a></p>
+</main>
+<footer>
+  <p><button type="button" id="sniega-poga">Izslēgt sniegu</button></p>
+  <p>iPhone ir Apple Inc. preču zīme. Lapai nav saistības ar Apple. Zīmējumi radīti ar mākslīgo intelektu.</p>
+</footer>
+<canvas id="sniegs" aria-hidden="true"></canvas>
+<script src="kalkulators.js"></script>
+<script src="efekti.js"></script>
+</body>
+</html>

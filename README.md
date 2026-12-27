@@ -19,6 +19,10 @@ Tad atver http://localhost:8000. Ja atver `index.html` tieši no mapes, YouTube 
 - Lapa, atveroties, pajautā YouTube atskaņotājam kanāla jaunāko video.
 - `.github/workflows/atjauno-video.yml` ik pēc 3 stundām atjauno sarakstu failā `videos.js`.
 
+## iPhone recepte un kalkulators
+
+`iphone.html` ir humora lapa ar recepti un dāvanas nodokļa kalkulatoru. Likmes un robežas ir faila `kalkulators.js` sākumā. Tās jāpārbauda katru gadu.
+
 ## Tiesības
 
 Video un stāsti pieder Persijam Ģedertam. Kanālā norādīts, ka tos izmantot vietnēs drīkst tikai ar viņa rakstisku piekrišanu, tāpēc pirms publicēšanas tā jāsaņem. Lapā video netiek kopēti, tie atskaņojas YouTube atskaņotājā.
