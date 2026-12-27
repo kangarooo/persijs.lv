@@ -4,7 +4,7 @@
   // [kas, vieta no kreisās malas 0..1, vieta no augšas 0..1, 1 = punkts dzīvo pašā elementā un kustas tam līdzi]
   var VIETAS = [
     ['.loto-poga', 1, 0, 1], ['.l1 .ikona', .8, .22, 1], ['.l2 .ikona', .8, .22, 1], ['.l3 .ikona', .8, .22, 1], ['.l4 .ikona', .8, .22, 1], ['.olu-bilde', .8, .5, 1],
-    ['.tv', .5, .5], ['#ieprieksejais', 1, 0], ['.temas label:not(:has(:checked))', .9, .12], ['#saraksts li:nth-child(2) button', .94, .1],
+    ['.tv', .5, .5], ['.lielak', 1, 0], ['#ieprieksejais', 1, 0], ['.temas label:not(:has(:checked))', .9, .12], ['#saraksts li:nth-child(2) button', .94, .1],
     ['#cena', .96, .1], ['#no', .96, .1], ['#cilveki', .96, .1],
     ['.vistas', .5, .42], ['.grozs-kaste.gatavs', .56, .62], ['[data-zakis=peleks]', .62, .5], ['[data-zakis=bruns]', .5, .55], ['[data-zakis=melns]', .55, .5],
     ['.vieda button:nth-child(2)', 1, 0], ['#sakt', 1, 0],
