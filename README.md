@@ -2,7 +2,7 @@
 
 Mājaslapa Persija Ģederta video stāstiem. Komiksa varonis tur rokās ekrānu, un tajā ir kanāla [@persijsgederts-LV](https://www.youtube.com/@persijsgederts-LV) jaunākais video. Iepriekšējos var izvēlēties ar pogām vai no saraksta.
 
-Ir divas tēmas: muskuļotais un resnais Persijs. Saite `?tema=resnais` uzreiz atver resno.
+Ir divas tēmas: Seksīgais (muskuļotais) un Resnais. Saite `?tema=resnais` uzreiz atver resno.
 
 ## Palaist
 
