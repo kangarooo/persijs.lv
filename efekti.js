@@ -17,7 +17,7 @@
   var VIETAS = [
     ['.skatuve', 0, 1, 0, 26], ['.aina', .243, .43, .352, 22], ['.aina', .572, .757, .352, 22],
     ['.pults button', 0, 1, 0, 15], ['.temas label', 0, 1, 0, 15],
-    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.loto', 0, 1, 0, 8], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
+    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.loto', 0, 1, 0, 8], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22], ['.olu-bilde', 0, 1, 0, 22]
   ];
   function izmers() {
     D = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight;
@@ -134,7 +134,7 @@
       c.globalAlpha = Math.min(1, p.t * 3); c.lineWidth = 3; c.strokeStyle = '#000'; c.strokeText(p.zime, p.x, p.y); c.fillStyle = '#fff'; c.fillText(p.zime, p.x, p.y); c.globalAlpha = 1; return true;
     });
     // video un tā vadība vienmēr paliek brīvi no sniega
-    var v = $('.video,.rezultats'), r = v.getBoundingClientRect(); c.clearRect(r.left, r.top, r.width, r.height);
+    var v = $('.video,.rezultats'); if (v) { var r = v.getBoundingClientRect(); c.clearRect(r.left, r.top, r.width, r.height); }
   }
   function sniegs(ir, saglabat) {
     ieslegts = ir; cancelAnimationFrame(kadrs); poga.textContent = ir ? 'Izslēgt sniegu' : 'Ieslēgt sniegu';
@@ -182,7 +182,7 @@
     h1.querySelectorAll('span').forEach(function (v) {
       v.setAttribute('aria-hidden', 'true');
       var t = v.textContent; v.textContent = '';
-      t.split('').forEach(function (z) { var b = document.createElement('i'); b.textContent = z; v.append(b); burti.push({ el: b, x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, p: Math.random() < .5 ? -1 : 1 }); });
+      t.split('').forEach(function (z) { var b = document.createElement('i'); b.textContent = z === ' ' ? '\u00a0' : z; v.append(b); burti.push({ el: b, x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, p: Math.random() < .5 ? -1 : 1 }); });
     });
     var meri = function () {                 // burtu miera vietas lapā
       burti.forEach(function (b) { b.el.style.transform = ''; });

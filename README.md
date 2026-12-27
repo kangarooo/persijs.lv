@@ -29,6 +29,10 @@ Melnā blociņa pantiņi ir failā `pantini.js`, katrs ieraksts ir viena lappuse
 
 `iphone.html` ir humora lapa ar recepti un dāvanas nodokļa kalkulatoru. Likmes un robežas ir faila `kalkulators.js` sākumā. Tās jāpārbauda katru gadu.
 
+## Olas un zaķi
+
+`olas.html` ir lapa par Persija vistām un zaķiem: olu taimeris, svaiguma tests un zaķu skaitītājs.
+
 ## Televizors bez raidījuma
 
 Ja video ir privāts, dzēsts vai bloķēts, `tv.js` ekrānā rāda televizora traucējumus. Kad video atkal ir pieejams, tas parādās pats.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="lv" data-tema="muskulotais">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olas un zaķi: Persija Ģederta saimniecība</title>
+<meta name="description" content="Persijs pats audzē vistas un zaķus. Olu taimeris, svaiguma tests un zaķu skaitītājs.">
+<meta name="theme-color" content="#f6c343">
+<link rel="icon" href="img/ikona.png">
+<link rel="stylesheet" href="style.css?v=1227212744">
+</head>
+<body class="ferma">
+<main>
+  <section class="kadrs skatuve" aria-label="Persija saimniecība">
+    <h1><span>Olas</span> <span>un zaķi</span></h1>
+    <img class="panorama" src="img/olas-un-zaki.webp" width="1900" height="806" alt="Komiksa zīmējums: Persijs pagalmā ar olu grozu un pelēku zaķi rokās, pa kreisi vistas un gailis, pa labi daudz zaķu">
+    <button type="button" class="karsts vistas" id="vistas" aria-label="Pabakstīt vistas, lai izdēj olu"></button>
+    <button type="button" class="karsts zaki" id="zaki" aria-label="Pabakstīt zaķus"></button>
+    <div class="krit" id="krit" aria-hidden="true"></div>
+  </section>
+  <p class="skaititaji" aria-live="polite"><span><svg viewBox="0 0 60 76" aria-hidden="true"><path d="M30 4C43 4 55 30 55 47a25 25 0 0 1-50 0C5 30 17 4 30 4z" fill="#e8b98a" stroke="#000" stroke-width="5"/><path d="M18 44q1-12 7-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg> Olas: <b id="olu-sk">0</b></span> <span>Zaķi: <b id="zaku-sk">2</b></span></p>
+  <p class="padoms">Persijs pats audzē vistas un zaķus. Uzspied bildē uz vistām vai zaķiem un skaties, kas notiek.</p>
+
+  <div class="divi">
+    <section class="kadrs lapina" aria-labelledby="t-v">
+      <h2 id="t-v">Olu taimeris</h2>
+      <p>Liec olu verdošā ūdenī un izvēlies, kādu gribi.</p>
+      <div class="vieda" role="group" aria-label="Olas veids">
+        <button type="button" data-min="6" aria-pressed="true">Mīksta, 6 min</button><button type="button" data-min="8" aria-pressed="false">Vidēja, 8 min</button><button type="button" data-min="11" aria-pressed="false">Cieta, 11 min</button>
+      </div>
+      <div class="olu-aina"><svg viewBox="0 0 200 240" role="img" aria-label="Pārgriezta ola"><path d="M100 10C142 10 178 94 178 152a78 78 0 0 1-156 0C22 94 58 10 100 10z" fill="#fff" stroke="#000" stroke-width="8"/><circle id="dzeltenums" cx="100" cy="150" r="42" fill="#ff9a1f" stroke="#000" stroke-width="6"/><path d="M78 140q4-14 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+      <output id="laiks">6:00</output></div>
+      <button type="button" id="sakt">Sākt vārīt</button>
+      <p class="siks">Laiks ir vidēja lieluma olai istabas temperatūrā. Olai no ledusskapja pieliec apmēram minūti.</p>
+    </section>
+    <section class="kadrs lapina" aria-labelledby="s-v">
+      <h2 id="s-v">Vai ola ir svaiga?</h2>
+      <p>Ieliec olu glāzē ar aukstu ūdeni.</p>
+      <div class="glazes">
+        <figure><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M14 40h92v78q0 24-24 24H38q-24 0-24-24z" fill="#8fd8e6"/><path d="M12 8v110q0 26 26 26h44q26 0 26-26V8" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M14 40q23-8 46 0t46 0" fill="none" stroke="#000" stroke-width="4"/><ellipse cx="60" cy="120" rx="17" ry="23" transform="rotate(90 60 120)" fill="#e8b98a" stroke="#000" stroke-width="5"/></svg><figcaption>Guļ dibenā: svaiga.</figcaption></figure>
+        <figure><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M14 40h92v78q0 24-24 24H38q-24 0-24-24z" fill="#8fd8e6"/><path d="M12 8v110q0 26 26 26h44q26 0 26-26V8" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M14 40q23-8 46 0t46 0" fill="none" stroke="#000" stroke-width="4"/><ellipse cx="60" cy="114" rx="17" ry="23" transform="rotate(12 60 114)" fill="#e8b98a" stroke="#000" stroke-width="5"/></svg><figcaption>Stāv stāvus: vecāka, izvāri cietu.</figcaption></figure>
+        <figure><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M14 40h92v78q0 24-24 24H38q-24 0-24-24z" fill="#8fd8e6"/><path d="M12 8v110q0 26 26 26h44q26 0 26-26V8" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M14 40q23-8 46 0t46 0" fill="none" stroke="#000" stroke-width="4"/><ellipse cx="60" cy="48" rx="17" ry="23" transform="rotate(0 60 48)" fill="#e8b98a" stroke="#000" stroke-width="5"/></svg><figcaption>Peld: labāk izmet.</figcaption></figure>
+      </div>
+      <p class="siks">Tests rāda vecumu, nevis visu. Ja pārsista ola smird vai izskatās dīvaini, to neēd.</p>
+      <h2 class="otrs">Zaķu matemātika</h2>
+      <p id="zaku-teksts">Sākumā ir divi zaķi. Pabaksti zaķus bildē.</p>
+      <button type="button" id="no-jauna">Sākt ar diviem</button>
+    </section>
+  </div>
+  <p class="atpakal"><a class="kanals" href="./">Atpakaļ pie Persija</a></p>
+</main>
+<footer>
+  <p><button type="button" id="sniega-poga">Izslēgt sniegu</button></p>
+  <p>Zīmējumi radīti ar mākslīgo intelektu. Zaķu matemātika ir joks.</p>
+</footer>
+<canvas id="sniegs" aria-hidden="true"></canvas>
+<script src="olas.js?v=1227212744"></script>
+<script src="efekti.js?v=1227212744"></script>
+</body>
+</html>
