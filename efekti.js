@@ -221,7 +221,7 @@
     (document.querySelector('dialog[open]') || document.body).append(b); setTimeout(function () { b.remove(); }, 750);
   }
   document.addEventListener('click', function (e) {
-    if (!e.detail || !e.clientX || e.target.closest('input,select,.video')) return;
+    if (!e.detail || !e.clientX || e.target.closest('input,select,.video,.ripo')) return;
     if (e.target.closest('button,a,label')) spradziens(e.clientX, e.clientY, POGAS[pr++ % POGAS.length], 'pogas');
     else spradziens(e.clientX, e.clientY, VARDI[nr++ % VARDI.length]);
   });

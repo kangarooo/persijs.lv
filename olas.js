@@ -10,7 +10,76 @@
     var d = document.createElement('div'); d.className = klase; d.innerHTML = html; d.style.left = no + Math.random() * (lidz - no) + '%'; d.style.top = y + '%'; d.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
     $('krit').append(d); setTimeout(function () { d.remove(); }, 1500);
   }
-  $('vistas').onclick = function () { olas++; $('olu-sk').textContent = olas; met(OLA.replace(/#e8b98a/, KRASAS[olas % 4]), 3, 24, 60, 'ola-krit'); };
+  /* Ripināmās olas: stumj ar peli, paķer un met, liek grozā */
+  var lauks = document.querySelector('.skatuve'), bilde = document.querySelector('.panorama'), O = [], pele = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0 }, tur = null, raf = 0, pag = 0, groza = 0;
+  function izm() { var b = bilde.getBoundingClientRect(), l = lauks.getBoundingClientRect(); return { x: b.left - l.left - lauks.clientLeft, y: b.top - l.top - lauks.clientTop, w: b.width, h: b.height, W: lauks.clientWidth, H: lauks.clientHeight }; }
+  function jaunaOla(x, y, vx, vy) {
+    if (O.length >= 36) { var v = O.shift(); v.el.remove(); }
+    var d = document.createElement('div'), g = izm(), a = Math.max(13, g.w * .0165) * (.9 + Math.random() * .25);
+    d.className = 'ripo'; d.innerHTML = OLA.replace(/#e8b98a/, KRASAS[Math.floor(Math.random() * 4)]); d.style.width = a * 2 + 'px'; lauks.append(d);
+    var o = { el: d, x: x, y: y, vx: vx, vy: vy, th: Math.random() * 6, w: vx / a, a: a, b: a * 1.27, z: Math.random() * .1 };
+    d.addEventListener('pointerdown', function (e) { e.preventDefault(); d.setPointerCapture(e.pointerId); tur = o; o.dx = o.x - px(e); o.dy = o.y - py(e); d.classList.add('rokas'); pele.vx = pele.vy = 0; sak(); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { d.addEventListener(n, function () { if (tur !== o) return; tur = null; d.classList.remove('rokas'); o.vx = Math.max(-1500, Math.min(1500, pele.vx)); o.vy = Math.max(-1500, Math.min(1500, pele.vy)); groz(o); sak(); }); });
+    O.push(o); sak(); return o;
+  }
+  function px(e) { return e.clientX - lauks.getBoundingClientRect().left - lauks.clientLeft; }
+  function py(e) { return e.clientY - lauks.getBoundingClientRect().top - lauks.clientTop; }
+  function zeme(o, g) { return g.H - g.h * (.03 + o.z); }                        // katrai olai mazliet savs dziļums zālē
+  function pusaugst(o) { var s = Math.sin(o.th), c = Math.cos(o.th); return Math.sqrt(o.a * o.a * s * s + o.b * o.b * c * c); }
+  function groz(o) {
+    var g = izm(), x = (o.x - g.x) / g.w, y = (o.y - g.y) / g.h;
+    if (x < .365 || x > .54 || y < .5 || y > .8) return false;
+    O.splice(O.indexOf(o), 1); o.el.classList.add('groza'); setTimeout(function () { o.el.remove(); }, 350); groza++; $('groza-sk').textContent = groza;
+    if (groza === 6) $('ola-teksts').textContent = 'Pusducis! Pankūkām pietiek.'; if (groza === 12) $('ola-teksts').textContent = 'Ducis! Persijs ir lepns.'; if (groza === 67) $('ola-teksts').textContent = '66,6 olas. Viena ir mazliet ieplīsusi.';
+    return true;
+  }
+  function solis(ms) {
+    var dt = Math.min(.032, (ms - pag) / 1000 || .016), g = izm(), dzivs = !!tur; pag = ms;
+    if (ms - pele.t > 60) { pele.vx *= .8; pele.vy *= .8; }
+    O.forEach(function (o) {
+      if (o === tur) { o.x = Math.max(o.a, Math.min(g.W - o.a, pele.x + o.dx)); o.y = Math.max(o.b, Math.min(zeme(o, g) - o.a, pele.y + o.dy)); o.w = pele.vx / 260; o.th += o.w * dt; return; }
+      o.vy += 1500 * dt; o.x += o.vx * dt; o.y += o.vy * dt;
+      var h = pusaugst(o), z = zeme(o, g);
+      if (o.y > z - h) {
+        o.y = z - h; if (o.vy > 60) o.vy *= -.32; else o.vy = 0;
+        // ripo pa zāli; lēnām ola nogulstas uz sāna un pašūpojas
+        o.vx *= Math.pow(.42, dt); o.w += (o.vx / ((o.a + o.b) / 2) - o.w) * Math.min(1, dt * 14);
+        if (Math.abs(o.vx) < 90) { o.w += Math.sin(2 * o.th) * 26 * dt * (1 - Math.abs(o.vx) / 90); o.w *= Math.pow(.12, dt); if (Math.abs(o.vx) < 12) o.vx *= Math.pow(.05, dt); }
+      }
+      o.th += o.w * dt;
+      if (o.x < o.b) { o.x = o.b; o.vx = Math.abs(o.vx) * .55; } if (o.x > g.W - o.b) { o.x = g.W - o.b; o.vx = -Math.abs(o.vx) * .55; }
+      if (!tur) {                                  // kursors stumj
+        var dx = o.x - pele.x, dy = o.y - pele.y, d = Math.hypot(dx, dy), R = o.b + 13;
+        if (d < R) { var s = dx < 0 ? -1 : 1, k = 1 - d / R; o.vx += s * (260 + 900 * k) * dt * 6 + pele.vx * .16; if (pele.vy < -200) o.vy = Math.min(o.vy, pele.vy * .35); o.vx = Math.max(-1300, Math.min(1300, o.vx)); }
+      }
+    });
+    for (var i = 0; i < O.length; i++) for (var j = i + 1; j < O.length; j++) {   // olas saduras
+      var p = O[i], q = O[j]; if (Math.abs(p.z - q.z) > .045 && p !== tur && q !== tur) continue;
+      var ex = q.x - p.x, ey = q.y - p.y, e = Math.hypot(ex, ey) || 1, m = (p.a + q.a) * 1.08; if (e >= m) continue;
+      ex /= e; ey /= e; var pr = (m - e) / 2, rv = (q.vx - p.vx) * ex + (q.vy - p.vy) * ey;
+      if (p !== tur) { p.x -= ex * pr; if (rv < 0) { p.vx += rv * ex * .85; p.vy += rv * ey * .4; } } if (q !== tur) { q.x += ex * pr; if (rv < 0) { q.vx -= rv * ex * .85; q.vy -= rv * ey * .4; } }
+    }
+    O.forEach(function (o) {
+      if (Math.abs(o.vx) > 1.5 || Math.abs(o.vy) > 1.5 || Math.abs(o.w) > .04 || o.y < zeme(o, g) - pusaugst(o) - 1) dzivs = true;
+      o.el.style.transform = 'translate(' + (o.x - o.a).toFixed(1) + 'px,' + (o.y - o.b).toFixed(1) + 'px) rotate(' + o.th.toFixed(3) + 'rad)'; o.el.style.zIndex = o === tur ? 30 : 20 - Math.round(o.z * 100);
+    });
+    raf = dzivs ? requestAnimationFrame(solis) : 0;
+  }
+  function sak() { if (!raf) { pag = performance.now(); raf = requestAnimationFrame(solis); } }
+  addEventListener('pointermove', function (e) {
+    var x = px(e), y = py(e), t = performance.now(), d = Math.max(8, t - pele.t);
+    if (pele.x > -9e3) { pele.vx = pele.vx * .5 + (x - pele.x) / d * 500; pele.vy = pele.vy * .5 + (y - pele.y) / d * 500; }
+    pele.x = x; pele.y = y; pele.t = t; if (tur || (y > -20 && y < lauks.clientHeight + 20)) sak();
+  }, { passive: true });
+  addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') setTimeout(function () { if (!tur) pele.x = pele.y = -1e4; }, 0); });
+  document.addEventListener('mouseleave', function () { pele.x = pele.y = -1e4; });
+  addEventListener('resize', sak);
+  $('vistas').onclick = function (e) {
+    olas++; $('olu-sk').textContent = olas; var g = izm(), x = e.clientX ? px(e) : g.W * .12;
+    jaunaOla(x, e.clientY ? py(e) - 20 : g.H * .6, (Math.random() - .3) * 260, -380);
+  };
+  function pirmas() { var g = izm(); for (var i = 0; i < 9; i++) { var o = jaunaOla(g.W * (.06 + i * .105 + Math.random() * .03), 0, 0, 0); o.th = Math.PI / 2 + (Math.random() - .5); o.y = zeme(o, g) - pusaugst(o); } }
+  if (bilde.complete && bilde.naturalWidth) pirmas(); else bilde.addEventListener('load', pirmas);
   var TEKSTI = { 4: 'Četri. Vēl viss ir kontrolē.', 8: 'Astoņi. Vajadzēs vairāk burkānu.', 16: 'Sešpadsmit. Burkāni beigušies.', 32: 'Trīsdesmit divi. Kaimiņš sāk skaitīt līdzi.', 64: 'Sešdesmit četri. Tuvojamies 66,6.', 128: 'Zaķi tagad balso par to, kurš te ir saimnieks.' };
   function zt() { $('zaku-sk').textContent = zaki.toLocaleString('lv-LV'); }
   $('zaki').onclick = function () {

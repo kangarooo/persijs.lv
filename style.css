@@ -274,8 +274,10 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .vistas{left:0}.zaki{right:0;width:33%}
 .krit{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .krit svg{width:100%;display:block}
-.ola-krit{position:absolute;width:3.4cqw;min-width:24px;animation:olakr 1.4s cubic-bezier(.3,.1,.6,1) both}
-@keyframes olakr{0%{transform:translate(0,0) scale(.2)}25%{transform:translate(calc(var(--dx)*.5),-70px) rotate(90deg)}70%{transform:translate(var(--dx),90px) rotate(340deg);opacity:1}82%{transform:translate(var(--dx),74px) rotate(360deg)}100%{transform:translate(var(--dx),90px) rotate(360deg);opacity:0}}
+.ripo{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;will-change:transform}
+.ripo svg{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.ripo::after{content:"";position:absolute;inset:-9px}
+.rokas{cursor:grabbing}.groza svg{transition:transform .35s,opacity .35s;transform:scale(.3);opacity:0}
 .zakis-lec{position:absolute;width:6cqw;min-width:38px;animation:zaklec 1.4s both}
 @keyframes zaklec{0%{transform:scale(.1)}20%{transform:translate(0,-50px)}40%{transform:translate(calc(var(--dx)*.5),0)}60%{transform:translate(calc(var(--dx)*.8),-36px)}80%{transform:translate(var(--dx),0);opacity:1}100%{transform:translate(var(--dx),0);opacity:0}}
 .skaititaji{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0;font:400 2rem/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
