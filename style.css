@@ -311,3 +311,15 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  .strips{grid-template-columns:1fr 1fr;height:auto}.strips .kadrs{aspect-ratio:3/4}.strips .plats{grid-column:1/-1;order:3;aspect-ratio:16/10}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Punkti, kas rāda, kur klikšķināt */
+.punkts{position:absolute!important;z-index:40!important;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #000;border-radius:50%;pointer-events:none;background:#ff3b4e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 12V4.6a1.6 1.6 0 0 1 3.2 0V10l5.6 1.2q2 .5 1.7 2.6l-.8 4.2q-.5 3-3.500 3h-3.400q-1.800 0-2.900-1.500L4.800 14.800q-.8-1.300.4-2.100 1.200-.7 2.200.300z' fill='%23fff' stroke='%23000' stroke-width='1.900' stroke-linejoin='round'/%3E%3C/svg%3E") 55% 50%/22px no-repeat;animation:punkts 1.5s var(--d,0s) ease-in-out infinite}
+.punkts[hidden]{display:none}.punkts.mazs{width:26px;height:26px;margin:-13px 0 0 -13px;background-size:17px}.punkts.mazs::before,.punkts.mazs::after{border-width:3px}.loto-poga .punkts{translate:5px -5px}
+.punkts::before,.punkts::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #000;animation:aplis 1.5s var(--d,0s) ease-out infinite}
+.punkts::after{animation-delay:calc(var(--d,0s) - .75s)}
+@keyframes punkts{50%{transform:scale(.86)}}
+@keyframes aplis{from{transform:scale(1);opacity:.95}to{transform:scale(1.75);opacity:0}}
+#punktu-poga{font-size:1.2rem;border-color:var(--balts);background:var(--tinte);color:var(--balts);box-shadow:none}#punktu-poga:hover{background:var(--balts);color:var(--tinte)}
+.lieta .ikona{position:relative}
+@media (prefers-reduced-motion:reduce){.punkts,.punkts::before,.punkts::after{animation:none}.punkts::after{display:none}}
+@media print{.punkts{display:none}}

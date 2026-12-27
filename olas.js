@@ -131,7 +131,7 @@
   addEventListener('pointerup', palaid); addEventListener('pointercancel', palaid);
   // vietas bildē, kur zaķus var paņemt
   [['peleks', 1040, 325, 245, 215], ['bruns', 1372, 560, 200, 185], ['balts', 1592, 560, 90, 165], ['melns', 1686, 580, 190, 175]].forEach(function (v) {
-    var d = document.createElement('div'); d.className = 'ripo zakvieta'; d.setAttribute('aria-hidden', 'true'); lauks.append(d); d.vieta = v;
+    var d = document.createElement('div'); d.className = 'ripo zakvieta'; d.dataset.zakis = v[0]; d.setAttribute('aria-hidden', 'true'); lauks.append(d); d.vieta = v;
     d.addEventListener('pointerdown', function (e) { nem(e, v[0], 'bilde'); });
   });
   function vietas(g) { var k = g.w / M; lauks.querySelectorAll('.zakvieta').forEach(function (d) { var v = d.vieta; d.style.cssText = 'left:' + (g.x + v[1] * k) + 'px;top:' + (g.y + v[2] * k) + 'px;width:' + v[3] * k + 'px;height:' + v[4] * k + 'px'; }); }
