@@ -277,12 +277,16 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .ripo{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;will-change:transform}
 .ripo svg{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 .ripo::after{content:"";position:absolute;inset:-9px}
-.rokas{cursor:grabbing}.groza svg{transition:transform .35s,opacity .35s;transform:scale(.3);opacity:0}
+.rokas{cursor:grabbing}
+@media (hover:none){.vistas,.zaki{touch-action:pan-y}}
+.grozs-kaste{position:absolute;left:0;top:0;width:400px;height:250px;transform-origin:0 0;z-index:7;pointer-events:none;visibility:hidden}.grozs-kaste.gatavs{visibility:visible}
+.grozs-kaste>*{position:absolute;inset:0;width:400px;height:250px;max-width:none}.grozola{width:56px;pointer-events:auto}.grozola svg{filter:none}.grozola::after{inset:0;border-radius:50%}
+.zakis img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}.zakis::after{inset:0}.zakvieta{z-index:6}.zakvieta::after{inset:0}
 .zakis-lec{position:absolute;width:6cqw;min-width:38px;animation:zaklec 1.4s both}
 @keyframes zaklec{0%{transform:scale(.1)}20%{transform:translate(0,-50px)}40%{transform:translate(calc(var(--dx)*.5),0)}60%{transform:translate(calc(var(--dx)*.8),-36px)}80%{transform:translate(var(--dx),0);opacity:1}100%{transform:translate(var(--dx),0);opacity:0}}
 .skaititaji{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0;font:400 2rem/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
 .skaititaji span{display:flex;align-items:center;gap:.35em;background:var(--balts);border:5px solid #000;box-shadow:5px 5px 0 #000;padding:.35em .6em .25em}.skaititaji svg{height:1.1em}
-.padoms{margin:-10px auto 0;text-align:center;font-weight:700;font-size:1.2rem;max-width:60ch}
+.padoms{margin:-10px auto 0;text-align:center;font-weight:700;font-size:1.5rem;max-width:60ch}
 .vieda{display:flex;flex-wrap:wrap;gap:8px}.vieda button{font-size:1.25rem;box-shadow:none;border-width:3px}.vieda [aria-pressed=true]{background:#000!important;color:#fff}
 .olu-aina{display:flex;align-items:center;justify-content:center;gap:30px;margin:22px 0}.olu-aina svg{width:min(38%,170px)}#dzeltenums{transition:fill .3s}
 #laiks{font:400 clamp(3.6rem,9vw,6rem)/1 Bangers,Impact,sans-serif;min-width:2.4em}#laiks.gatavs{color:#d3122a;font-size:clamp(2.6rem,6vw,4.4rem);animation:lec .5s 4}
