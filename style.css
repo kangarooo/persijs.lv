@@ -177,6 +177,8 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .s-blocins[open]{display:block;width:min(640px,calc(100vw - 24px))}
 .s-blocins .saturs{min-height:440px;padding-left:84px;color:#000;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);line-height:35px;border-radius:0 10px 10px 0}
 .s-blocins h2{line-height:70px;margin:0 0 35px;font-size:clamp(2.2rem,8vw,3.6rem)}.s-blocins .saturs p{margin:0 0 35px}
+.saturs .blocina-virsraksts{font-size:1.6rem;font-weight:800}
+.blocina-virsraksts b{display:block;font:400 6.4rem/105px Bangers,Impact,sans-serif;color:#d3122a;letter-spacing:.02em}
 .s-kartite .attels{background:repeating-conic-gradient(#ffc928 0 10deg,#f7b500 10deg 20deg);overflow:hidden}
 .s-kartite .attels svg{position:relative;width:min(100%,210px);margin-top:120px}
 .novelejums{position:absolute;left:50%;top:26px;width:200px;height:230px;margin-left:-100px;padding:16px 12px;border:5px solid #000;background:#fff6d2;text-align:center;font-weight:800;line-height:1.25}
