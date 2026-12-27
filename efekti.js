@@ -17,7 +17,7 @@
   var VIETAS = [
     ['.skatuve', 0, 1, 0, 26], ['.aina', .243, .43, .352, 22], ['.aina', .572, .757, .352, 22],
     ['.pults button', 0, 1, 0, 15], ['.temas label', 0, 1, 0, 15],
-    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.loto', 0, 1, 0, 8], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
+    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.loto', 0, 1, 0, 8], ['.l2 svg', .08, .8, .035, 12], ['.l3 svg', .06, .94, .045, 12], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
   ];
   function izmers() {
     D = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight;
@@ -184,7 +184,7 @@
     document.body.append(b); setTimeout(function () { b.remove(); }, 750);
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a,input,select,label,.video,#sniega-poga') || !e.detail || !e.clientX) return;
+    if (e.target.closest('a,dialog,.lieta,input,select,label,.video,#sniega-poga') || !e.detail || !e.clientX) return;
     spradziens(e.clientX, e.clientY);
   });
 

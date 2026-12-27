@@ -19,6 +19,10 @@ Tad atver http://localhost:8000. Ja atver `index.html` tieši no mapes, YouTube 
 - Lapa, atveroties, pajautā YouTube atskaņotājam kanāla jaunāko video.
 - `.github/workflows/atjauno-video.yml` ik pēc 3 stundām atjauno sarakstu failā `videos.js`.
 
+## Pasākumi un sarkanā kartīte
+
+Eglīte, melnais blociņš un sarkanā aploksne atver sadaļas (`#eglites`, `#blocins`, `#kartite`). Pasākumu datumu, vietu, cenu, aprakstu un biļešu saiti ieraksta faila `sadalas.js` sākumā.
+
 ## iPhone recepte un kalkulators
 
 `iphone.html` ir humora lapa ar recepti un dāvanas nodokļa kalkulatoru. Likmes un robežas ir faila `kalkulators.js` sākumā. Tās jāpārbauda katru gadu.

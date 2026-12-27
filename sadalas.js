@@ -1,0 +1,51 @@
+/* ===== ŠEIT IERAKSTI PASĀKUMU INFORMĀCIJU =====
+   Tukšos laukus lapa nerāda. Biļešu laukā ieliec pilnu saiti (https://...). */
+window.PASAKUMI = {
+  eglites: { apraksts: '', kad: '', kur: '', cena: '', biletes: '' },
+  blocins: { apraksts: '', kad: '', kur: '', cena: '', biletes: '' }
+};
+
+(function () {
+  'use strict';
+  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var el = function (t, x) { var e = document.createElement(t); if (x) e.textContent = x; return e; };
+
+  Object.keys(window.PASAKUMI).forEach(function (id) {
+    var p = window.PASAKUMI[id], v = $('#' + id + ' .info'), dl = el('dl');
+    if (p.apraksts) v.append(el('p', p.apraksts));
+    [['Kad', p.kad], ['Kur', p.kur], ['Cena', p.cena]].forEach(function (r) { if (r[1]) dl.append(el('dt', r[0]), el('dd', r[1])); });
+    if (dl.children.length) v.append(dl);
+    if (/^https:\/\//.test(p.biletes)) { var a = el('a', 'Pirkt biļeti'); a.className = 'kanals'; a.href = p.biletes; v.append(a); }
+    if (!p.kad) v.append(el('p', 'Datums un vieta vēl nav izziņoti.'));
+  });
+
+  // Atver un aizver sadaļas; katrai ir sava saite, piemēram, #eglites
+  var logi = document.querySelectorAll('dialog.sadala');
+  function atver(id) {
+    var d = [].find.call(logi, function (x) { return x.id === id; });
+    if (!d || d.open) return;
+    logi.forEach(function (x) { if (x.open) x.close(); });
+    d.showModal(); history.replaceState(null, '', '#' + id);
+  }
+  document.querySelectorAll('.lieta').forEach(function (b) { b.onclick = function () { atver(b.dataset.sadala); }; });
+  logi.forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.aizvert')) d.close(); });
+    d.addEventListener('close', function () { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); });
+  });
+  addEventListener('hashchange', function () { atver(location.hash.slice(1)); });
+  atver(location.hash.slice(1));
+
+  // Eglīte: bumbas iedegas, kad uz tām uzspiež
+  document.querySelectorAll('#eglites .bumba').forEach(function (b) { b.addEventListener('click', function () { b.classList.toggle('deg'); }); });
+
+  // Sarkanā aploksne
+  var NOVELEJUMI = ['Lai kabatas pilnas un domas vieglas!', 'Lai katrs stāsts beidzas labāk, nekā sākās!', 'Lai veselība turas kā priede!',
+    'Lai draugi atnāk paši un paliek ilgi!', 'Lai mazāk steigas un vairāk smieklu!', 'Lai veiksme atrod tavas durvis bez navigācijas!'], n = 0;
+  $('#cits').onclick = function () {
+    n = (n + 1) % NOVELEJUMI.length; var k = $('.novelejums'); $('span', k).textContent = NOVELEJUMI[n];
+    k.classList.remove('nak'); void k.offsetWidth; k.classList.add('nak');
+  };
+  // Ķīniešu Jaunais gads: 2027. gada 6. februāris
+  var dienas = Math.ceil((Date.UTC(2027, 1, 6) - Date.now()) / 864e5), pe = dienas % 10 === 1 && dienas % 100 !== 11;
+  $('#dienas').textContent = dienas > 0 ? 'Līdz Kazas gadam ' + (pe ? 'palikusi ' : 'palikušas ') + dienas + (pe ? ' diena.' : ' dienas.') : 'Kazas gads ir klāt!';
+})();
