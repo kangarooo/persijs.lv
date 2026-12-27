@@ -175,17 +175,18 @@
     });
   }, { passive: true });
 
-  // Klikšķis: komiksa sprādziens ar vārdu
-  var VARDI = ['Bums!', 'Oho!', 'Blīkš!', 'Krakš!', 'Švirkt!', 'Bladāc!'], nr = 0;
-  function spradziens(x, y, vards) {
-    var b = document.createElement('div'); b.className = 'bums'; b.setAttribute('aria-hidden', 'true');
-    b.style.left = Math.max(80, Math.min(root.clientWidth - 80, x)) + 'px'; b.style.top = Math.max(70, y) + 'px';
-    var s = document.createElement('span'); s.textContent = vards || VARDI[nr++ % VARDI.length]; b.append(s);
-    document.body.append(b); setTimeout(function () { b.remove(); }, 750);
+  // Klikšķis: uz pogām pēc kārtas viens vārds no POGAS, citur parastie komiksa vārdi
+  var VARDI = ['Bums!', 'Oho!', 'Blīkš!', 'Krakš!', 'Švirkt!', 'Bladāc!'], POGAS = ['No', 'woman', 'no', 'cry'], nr = 0, pr = 0;
+  function spradziens(x, y, vards, klase) {
+    var b = document.createElement('div'); b.className = 'bums' + (klase ? ' ' + klase : ''); b.setAttribute('aria-hidden', 'true');
+    b.style.left = Math.max(90, Math.min(root.clientWidth - 90, x)) + 'px'; b.style.top = Math.max(80, y) + 'px';
+    var s = document.createElement('span'); s.textContent = vards; b.append(s);
+    (document.querySelector('dialog[open]') || document.body).append(b); setTimeout(function () { b.remove(); }, 750);
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a,dialog,.lieta,input,select,label,.video,#sniega-poga') || !e.detail || !e.clientX) return;
-    spradziens(e.clientX, e.clientY);
+    if (!e.detail || !e.clientX || e.target.closest('input,select,.video')) return;
+    if (e.target.closest('button,a,label')) spradziens(e.clientX, e.clientY, POGAS[pr++ % POGAS.length], 'pogas');
+    else spradziens(e.clientX, e.clientY, VARDI[nr++ % VARDI.length]);
   });
 
   // Jauns stāsts: ekrāns nodreb un no ekrāna malas nobirst sniegs

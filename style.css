@@ -92,6 +92,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  clip-path:polygon(50% 0,59% 21%,78% 6%,76% 28%,100% 24%,84% 44%,100% 62%,78% 64%,82% 90%,61% 76%,50% 100%,40% 77%,19% 92%,23% 66%,0 64%,16% 46%,1% 25%,25% 29%,21% 7%,41% 21%)}
 .bums::after{background:#ffe45c;scale:.88}
 .bums span{position:absolute;z-index:1;translate:-50% -50%;font:2.5rem/1 Bangers,Impact,sans-serif;color:#e0222b;-webkit-text-stroke:5px #000;paint-order:stroke fill;white-space:nowrap}
+.bums.pogas::after{background:linear-gradient(#1f8a4d 0 36%,#ffd21f 36% 64%,#d3122a 64%)}.bums.pogas span{color:#fff}
 @keyframes bums{0%{transform:scale(.2) rotate(-18deg)}25%{transform:scale(1.15) rotate(-6deg)}40%,75%{transform:rotate(-8deg);opacity:1}100%{transform:scale(1.1) rotate(-8deg);opacity:0}}
 
 /* iPhone recepte un kalkulators */
@@ -196,7 +197,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .solis{border:5px solid #000;background:#ffe45c;padding:14px 18px;margin-bottom:20px;min-height:158px}
 .solis b{display:block;font:400 1.8rem/1.2 Bangers,Impact,sans-serif;letter-spacing:.02em}
 .tvaiks{animation:tvaiks 2.4s ease-in-out infinite alternate}@keyframes tvaiks{from{transform:translateY(4px);opacity:.75}to{transform:translateY(-5px)}}
-@media (max-width:760px){.s-kafija[open]{grid-template-columns:1fr}.s-kafija h2{padding:0}.s-kafija .saturs{padding-top:20px}
+@media (max-width:760px){.s-kafija[open]{grid-template-columns:minmax(0,1fr)}.s-kafija h2{padding:0}.s-kafija .saturs{padding-top:20px}
  .kafijas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;margin-right:-20px}.kafijas button{flex:none}}
 .s-blocins{border-radius:18px;background:#1d1d22;border-width:0;padding:18px 18px 18px 40px}
 .s-blocins[open]{grid-template-columns:1fr 1.05fr;width:min(1080px,calc(100vw - 24px))}
@@ -226,7 +227,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 }
 @media (max-width:860px){.s-blocins[open]{grid-template-columns:1fr}.s-blocins .saturs{min-height:0}.s-blocins .lapa2{border-left:0;border-top:3px solid #000;padding:20px 16px 20px 74px;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px)}.skirt{margin-left:-58px}}
 @media (max-width:760px){
- .sadala[open]{grid-template-columns:1fr}.s-blocins{padding:10px 10px 10px 20px}.s-blocins .saturs{padding-left:74px;padding-right:16px}
+ .sadala[open]{grid-template-columns:minmax(0,1fr)}.s-blocins{padding:10px 10px 10px 20px}.s-blocins .saturs{padding-left:74px;padding-right:16px}
  .attels{min-height:0;border-right:0;border-bottom:6px solid var(--tinte);padding:20px}.s-eglites .attels svg{width:170px}
  .s-kartite .attels{height:350px;align-items:start}.s-kartite .attels svg{width:140px;margin-top:136px;left:-44px}.novelejums{margin-left:-144px;top:16px;height:190px;padding:10px;line-height:1.2}.saturs{padding:24px 20px 28px}.s-blocins .saturs{padding-top:70px}
  .scena{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "e k" "b c"}.lieta{font-size:1.15rem}.lieta .ikona{height:112px}.lieta .vards{min-height:0}
