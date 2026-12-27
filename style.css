@@ -118,12 +118,37 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .soli{display:block;list-style:decimal;padding-left:1.4em}
 .soli li::marker{font:400 1.5rem Bangers,Impact,sans-serif;color:var(--tumss)}
 .joks{width:min(100%,1320px);margin:0 auto;padding:.7em 1em;border:5px solid var(--tinte);background:#ffe45c;font-weight:700;text-align:center;font-size:1.2rem}
-.atpakal{text-align:center;margin:0}.atpakal .kanals,.uz-recepti{border:5px solid var(--tinte);background:var(--balts)}
-.atpakal .kanals:hover,.uz-recepti:hover{background:var(--gaiss)}
-.uz-recepti{display:block;width:min(100%,1320px);margin-inline:auto;padding:.45em .7em .4em;color:var(--tinte);text-decoration:none;font:400 clamp(1.5rem,3.2vw,2.6rem)/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em;text-align:center}
+.atpakal{text-align:center;margin:0}.atpakal .kanals{border:5px solid var(--tinte);background:var(--balts)}
+.atpakal .kanals:hover{background:var(--gaiss)}
 @media (max-width:860px){.divi{grid-template-columns:1fr}}
 
+/* Loterijas banneris */
+.loto{position:relative;width:min(100%,1320px);margin-inline:auto;display:flex;align-items:center;justify-content:center;gap:12px 26px;padding:20px 30px 24px;color:var(--balts);text-decoration:none;
+ border:5px solid var(--tinte);background:repeating-conic-gradient(from 0deg at 50% 50%,#d3122a 0 9deg,#b00c20 9deg 18deg);font:400 1.5rem/1 Bangers,Impact,sans-serif;letter-spacing:.02em}
+.loto::before,.loto::after{content:"";position:absolute;inset:5px;pointer-events:none;--l:radial-gradient(circle,#fff6b8 0 2px,#ffd21f 3px 4px,transparent 5px);
+ background:var(--l) 0 0/24px 11px repeat-x,var(--l) 0 100%/24px 11px repeat-x,var(--l) 0 0/11px 24px repeat-y,var(--l) 100% 0/11px 24px repeat-y;animation:lampas 1.6s steps(1) infinite}
+.loto::after{background-position:12px 0,12px 100%,0 12px,100% 12px;animation-delay:-.8s}
+@keyframes lampas{0%{opacity:1}50%{opacity:.25}}
+.loto>*{position:relative;z-index:1}
+.loto-zvaigzne{flex:none;width:92px;height:92px;margin:-8px 0;display:grid;place-items:center;font-size:2rem;color:#d3122a;background:#ffe45c;rotate:-10deg;
+ clip-path:polygon(50% 0,60% 16%,77% 7%,79% 25%,98% 27%,88% 44%,100% 58%,84% 67%,86% 86%,68% 83%,58% 100%,46% 86%,29% 96%,25% 78%,6% 77%,15% 60%,0 47%,16% 37%,10% 18%,30% 20%)}
+.loto-teksts{display:grid;gap:4px}
+.loto strong{font-weight:400;font-size:clamp(1.75rem,3vw,2.6rem);color:#ffe45c;-webkit-text-stroke:7px #000;paint-order:stroke fill}
+.loto-teksts span{-webkit-text-stroke:5px #000;paint-order:stroke fill}
+.bumbas{display:flex;align-items:flex-end;gap:5px}
+.bumbas i{font-style:normal;width:46px;height:46px;border-radius:50%;border:3px solid #000;display:grid;place-items:center;font-size:1.7rem;color:#000;background:radial-gradient(circle at 34% 28%,#fff 0 14%,#ffd21f 40%)}
+.bumbas i:nth-of-type(even){background:radial-gradient(circle at 34% 28%,#fff 0 14%,#8fd8e6 40%)}
+.bumbas em{font-size:2.4rem;font-style:normal;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+.loto-poga{background:var(--balts);color:#000;border:4px solid #000;box-shadow:4px 4px 0 #000;padding:.5em .7em .42em;white-space:nowrap}
+.loto small{position:absolute;right:20px;bottom:11px;font:700 .8rem/1 Grandstander,sans-serif;background:#000;padding:3px 6px}
+.loto:hover .loto-poga{background:#ffe45c}
+.loto:hover .bumbas i{animation:lec .45s}.loto:hover .bumbas i:nth-of-type(2n){animation-delay:.07s}.loto:hover .bumbas i:nth-of-type(3n){animation-delay:.14s}
+.sakums .skatuve{width:min(100%,calc((100svh - 300px)*1.79))}
+@media (max-width:1000px){.loto{flex-wrap:wrap;padding-bottom:34px}}
+
 @media (max-width:760px){
+ .sakums .skatuve{width:100%}
+ .loto{gap:10px 14px;padding:18px 16px 36px}.loto-zvaigzne{width:70px;height:70px;font-size:1.5rem}.loto-teksts{font-size:1.05rem;flex:1}.bumbas i{width:38px;height:38px;font-size:1.4rem}.loto-poga{font-size:1.3rem}.loto small{right:50%;translate:50% 0}
  .rezultats{inset:0 7%}.rezultats b{font-size:15cqw}
  /* Telefonā zīmējums pietuvināts, lai video ir pēc iespējas liels */
  .skatuve{width:100%;min-width:0}

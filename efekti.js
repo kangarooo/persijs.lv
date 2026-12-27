@@ -17,7 +17,7 @@
   var VIETAS = [
     ['.skatuve', 0, 1, 0, 26], ['.aina', .243, .43, .352, 22], ['.aina', .572, .757, .352, 22],
     ['.pults button', 0, 1, 0, 15], ['.temas label', 0, 1, 0, 15],
-    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.uz-recepti', 0, 1, 0, 18], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
+    ['.stasts', 0, 1, 0, 20], ['.strips .kadrs', 0, 1, 0, 26], ['.kanals', 0, 1, 0, 16], ['.loto', 0, 1, 0, 8], ['.joks', 0, 1, 0, 14], ['.lapina', 0, 1, 0, 22]
   ];
   function izmers() {
     D = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight;
