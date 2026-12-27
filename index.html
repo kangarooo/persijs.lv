@@ -102,9 +102,18 @@ if(t==='resnais')document.documentElement.dataset.tema=t})();
   <button type="button" class="aizvert">Aizvērt</button>
   <div class="saturs">
     <h2 id="b-v">Melnais blociņš</h2>
-    <p class="blocina-virsraksts"><b>66,6</b> bērnu Ziemassvētku komēdijpantiņi</p>
+    <p class="blocina-virsraksts"><b>66,6</b> bērnu Ziemassvētku pantiņi</p>
     <p>Persija Ģederta pasākums.</p>
     <div class="info"></div>
+  </div>
+  <div class="saturs lapa2">
+    <div class="pants" id="pants" aria-live="polite"></div>
+    <div class="skirt">
+      <p id="lpp-beigas"></p>
+      <p id="lappuse"></p>
+      <div><button type="button" id="lpp-atpakal">Atpakaļ</button><button type="button" id="lpp-talak">Pāršķirt</button></div>
+      <p class="siks">Pantiņi sacerēti ar mākslīgo intelektu.</p>
+    </div>
   </div>
 </dialog>
 <dialog class="sadala s-kartite" id="kartite" aria-labelledby="s-v">
@@ -121,6 +130,7 @@ if(t==='resnais')document.documentElement.dataset.tema=t})();
 <canvas id="sniegs" aria-hidden="true"></canvas>
 <script src="videos.js"></script>
 <script src="app.js"></script>
+<script src="pantini.js"></script>
 <script src="sadalas.js"></script>
 <script src="efekti.js"></script>
 </body>

@@ -174,11 +174,20 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .s-eglites .bumba{cursor:pointer;animation:none}.s-eglites .bumba.deg{filter:drop-shadow(0 0 7px #fff7b0) brightness(1.5)}
 .s-eglites .zvaigzne{animation:mirgo 2.4s infinite}
 .s-blocins{border-radius:18px;background:#1d1d22;border-width:0;padding:18px 18px 18px 40px}
-.s-blocins[open]{display:block;width:min(640px,calc(100vw - 24px))}
-.s-blocins .saturs{min-height:440px;padding-left:84px;color:#000;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);line-height:35px;border-radius:0 10px 10px 0}
+.s-blocins[open]{grid-template-columns:1fr 1.05fr;width:min(1080px,calc(100vw - 24px))}
+.s-blocins .saturs{align-self:stretch;min-height:560px;padding-left:84px;color:#000;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);line-height:35px;border-radius:0 10px 10px 0}
 .s-blocins h2{line-height:70px;margin:0 0 35px;font-size:clamp(2.2rem,8vw,3.6rem)}.s-blocins .saturs p{margin:0 0 35px}
 .saturs .blocina-virsraksts{font-size:1.6rem;font-weight:800}
 .blocina-virsraksts b{display:block;font:400 6.4rem/105px Bangers,Impact,sans-serif;color:#d3122a;letter-spacing:.02em}
+.s-blocins .lapa2{display:flex;flex-direction:column;justify-content:space-between;padding:70px 24px 20px;border-left:3px solid #000;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 26px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);perspective:1400px}
+.pants{min-height:385px;transform-origin:0 50%}
+.pants h3{font:400 2rem/70px Bangers,Impact,sans-serif;letter-spacing:.02em;color:#d3122a;margin:0}
+.pants p{margin:0!important}.pants span{display:block;font-weight:700;font-size:1.12rem}
+.uz-prieksu{animation:skir .5s ease-out}.uz-atpakal{animation:skirA .5s ease-out}
+@keyframes skir{from{transform:rotateY(-95deg);opacity:.2}}
+@keyframes skirA{from{transform:rotateY(60deg) translateX(-30px);opacity:.2}}
+.skirt{text-align:center}.skirt p{margin:0!important;font-weight:700}.skirt .siks{font-weight:500}
+.skirt div{display:flex;justify-content:center;gap:14px;margin:8px 0 10px}.skirt button{font-size:1.4rem}
 .s-kartite .attels{background:repeating-conic-gradient(#ffc928 0 10deg,#f7b500 10deg 20deg);overflow:hidden}
 .s-kartite .attels svg{position:relative;width:min(100%,210px);margin-top:120px}
 .novelejums{position:absolute;left:50%;top:26px;width:200px;height:230px;margin-left:-100px;padding:16px 12px;border:5px solid #000;background:#fff6d2;text-align:center;font-weight:800;line-height:1.25}
@@ -190,11 +199,19 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
  .scena{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"s s s" "e b k";align-items:end}
  .lieta{font-size:1.15rem}.lieta svg{width:min(80%,110px)}.lieta.l2 svg{width:min(72%,98px)}
 }
+@media (max-width:860px){.s-blocins[open]{grid-template-columns:1fr}.s-blocins .saturs{min-height:0}.s-blocins .lapa2{border-left:0;border-top:3px solid #000;padding:20px 16px 20px 74px;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px)}.skirt{margin-left:-58px}}
 @media (max-width:760px){
  .sadala[open]{grid-template-columns:1fr}.s-blocins{padding:10px 10px 10px 20px}.s-blocins .saturs{padding-left:74px;padding-right:16px}
  .attels{min-height:0;border-right:0;border-bottom:6px solid var(--tinte);padding:20px}.s-eglites .attels svg{width:170px}
  .s-kartite .attels{height:350px;align-items:start}.s-kartite .attels svg{width:140px;margin-top:136px;left:-44px}.novelejums{margin-left:-144px;top:16px;height:190px;padding:10px;line-height:1.2}.saturs{padding:24px 20px 28px}.s-blocins .saturs{padding-top:70px}
  .lieta{font-size:1rem}.lieta span{border-width:3px}
+}
+
+@media (max-width:760px){
+ .s-blocins .saturs{padding:64px 12px 12px 50px;background:linear-gradient(90deg,transparent 34px,#e0222b 34px 36px,transparent 36px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px)}
+ .s-blocins h2{line-height:35px;font-size:2.1rem;margin:0}.blocina-virsraksts b{font-size:4.2rem;line-height:70px}.saturs .blocina-virsraksts{font-size:1.25rem}
+ .s-blocins .saturs p{margin:0}.s-blocins .lapa2{padding:4px 12px 14px 50px;background:linear-gradient(90deg,transparent 34px,#e0222b 34px 36px,transparent 36px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px)}
+ .pants{min-height:315px}.pants h3{font-size:1.6rem;line-height:35px}.pants span{font-size:.98rem}.skirt{margin-left:-38px}
 }
 
 @media (max-width:760px){
