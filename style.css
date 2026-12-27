@@ -319,7 +319,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .punkts::after{animation-delay:calc(var(--d,0s) - .75s)}
 @keyframes punkts{50%{transform:scale(.86)}}
 @keyframes aplis{from{transform:scale(1);opacity:.95}to{transform:scale(1.75);opacity:0}}
-#punktu-poga{font-size:1.2rem;border-color:var(--balts);background:var(--tinte);color:var(--balts);box-shadow:none}#punktu-poga:hover{background:var(--balts);color:var(--tinte)}
+#punktu-poga,#skanas-poga{font-size:1.2rem;border-color:var(--balts);background:var(--tinte);color:var(--balts);box-shadow:none}#punktu-poga:hover,#skanas-poga:hover{background:var(--balts);color:var(--tinte)}
 .lieta .ikona{position:relative}
 @media (prefers-reduced-motion:reduce){.punkts,.punkts::before,.punkts::after{animation:none}.punkts::after{display:none}}
 @media print{.punkts{display:none}}

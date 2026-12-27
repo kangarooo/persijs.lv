@@ -1,6 +1,7 @@
 /* Olas un zaķi: bildes joki un olu taimeris */
 (function () {
   'use strict';
+  function skan(k) { if (window.SKANA) SKANA(k); }
   var $ = function (i) { return document.getElementById(i); }, olas = 0, zaki = 2, mierigi = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var OLA = document.querySelector('.skaititaji svg').outerHTML, KRASAS = [['#f0c496', '#d49a66'], ['#fbeee4', '#dcc6b6'], ['#cfe3b8', '#a3bd8c'], ['#e08a50', '#b8622e'], ['#f3dca6', '#d0ae6c']];
   function olaSvg() { var k = KRASAS[Math.floor(Math.random() * 5)], f = 'M30 3C43 3 57 30 57 47a27 27 0 0 1-54 0C3 30 17 3 30 3z'; return '<svg viewBox="0 0 60 76"><path d="' + f + '" fill="' + k[0] + '"/><path d="M55 38C52 58 36 66 8 60a27 27 0 0 0 49-13q0-5-2-9z" fill="' + k[1] + '"/><path d="' + f + '" fill="none" stroke="#000" stroke-width="4.5"/><ellipse cx="21" cy="24" rx="5" ry="9" transform="rotate(24 21 24)" fill="#fff" opacity=".75"/></svg>'; }
@@ -43,7 +44,7 @@
   function groz(o) {
     var g = izm(), k = M / g.w, x = (o.x - g.x) * k, y = (o.y - g.y) * k;
     if (x < 660 || x > 1045 || y < 380 || y > 640) return false;
-    O.splice(O.indexOf(o), 1); var n = grozaOla(Math.max(80, Math.min(340, x - 652)), CY - 12); n.el.innerHTML = o.el.innerHTML; n.lec = 26; n.th = o.th; o.el.remove(); grud(n.x, n.y, 170); groza++; skaits();
+    O.splice(O.indexOf(o), 1); var n = grozaOla(Math.max(80, Math.min(340, x - 652)), CY - 12); n.el.innerHTML = o.el.innerHTML; n.lec = 26; n.th = o.th; o.el.remove(); grud(n.x, n.y, 170); groza++; skaits(); skan('grozs');
     if (groza === 24) saki('Divi duči! Persijs ir lepns.'); if (groza === 30) saki('Trīsdesmit olas. Pankūkām pietiek visam ciemam.'); if (groza === 67) saki('66,6 olas. Viena ir mazliet ieplīsusi.');
     return true;
   }
@@ -113,15 +114,15 @@
     if (k === 'groza') { G.splice(G.indexOf(o), 1); var n = jaunaOla(pele.x, pele.y, 0, 0); n.el.innerHTML = o.el.innerHTML; n.th = o.th; o.el.remove(); o = n; k = 'ola'; groza--; skaits(); modina = performance.now(); }
     if (k === 'bilde') { o = jaunsZakis(o, pele.x, pele.y); vairak(); saki('Zaķis rokās! Bildē tā vietā jau ir nākamais.'); k = 'zakis'; }
     o.dx = k === 'ola' ? Math.max(-o.a, Math.min(o.a, o.x - gaida.x)) : 0; o.dy = k === 'ola' ? Math.max(-o.b, Math.min(o.b, o.y - gaida.y)) : 0;
-    tur = o; tur.veids = k; o.el.classList.add('rokas'); gaida = null; sak();
+    skan(k); tur = o; tur.veids = k; o.el.classList.add('rokas'); gaida = null; sak();
   }
   function palaid(e) {
     if (gaida) {
       var o = gaida.o, k = gaida.k, g = izm(), v = Math.random() < .5 ? -1 : 1; gaida = null; if (e.type === 'pointercancel') return;
-      if (k === 'ola') { o.vy = -430; o.vx = v * (60 + Math.random() * 120); o.w = v * 7; }
-      if (k === 'groza') { o.vl = 260; grud(o.x + v * 6, o.y, 330); }
-      if (k === 'zakis') lec(o, v, g);
-      if (k === 'bilde') { if (o === 'peleks') { lec(jaunsZakis(o, pele.x, pele.y + 30), v, g); vairak(); saki('Pelēkais izlēca no rokām.'); } else $('zaki').onclick(); }
+      if (k === 'ola') { skan('ola'); o.vy = -430; o.vx = v * (60 + Math.random() * 120); o.w = v * 7; }
+      if (k === 'groza') { skan('ola'); o.vl = 260; grud(o.x + v * 6, o.y, 330); }
+      if (k === 'zakis') { skan('zakis'); lec(o, v, g); }
+      if (k === 'bilde') { if (o === 'peleks') { skan('zakis'); lec(jaunsZakis(o, pele.x, pele.y + 30), v, g); vairak(); saki('Pelēkais izlēca no rokām.'); } else $('zaki').onclick(); }
       sak(); return;
     }
     if (!tur) return; var t = tur; tur = null; t.el.classList.remove('rokas');
@@ -183,6 +184,7 @@
   document.addEventListener('mouseleave', function () { pele.x = pele.y = -1e4; });
   addEventListener('resize', function () { vietas(izm()); modina = performance.now(); sak(); });
   $('vistas').onclick = function (e) {
+    skan('vista');
     olas++; $('olu-sk').textContent = olas; var g = izm(), x = e.clientX ? px(e) : g.W * .12;
     jaunaOla(x, e.clientY ? py(e) - 20 : g.H * .6, (Math.random() - .3) * 260, -380);
   };
@@ -192,6 +194,7 @@
   var TEKSTI = { 4: 'Četri. Vēl viss ir kontrolē.', 8: 'Astoņi. Vajadzēs vairāk burkānu.', 16: 'Sešpadsmit. Burkāni beigušies.', 32: 'Trīsdesmit divi. Kaimiņš sāk skaitīt līdzi.', 64: 'Sešdesmit četri. Tuvojamies 66,6.', 128: 'Zaķi tagad balso par to, kurš te ir saimnieks.' };
   function zt() { $('zaku-sk').textContent = zaki.toLocaleString('lv-LV'); }
   $('zaki').onclick = function () {
+    skan('zakis');
     if (zaki < 1e6) zaki *= 2; zt(); $('zaku-teksts').textContent = TEKSTI[zaki] || (zaki > 9e5 ? 'Pietiek. Persijam vajag lielāku pagalmu.' : 'Jau ' + zaki.toLocaleString('lv-LV') + ' zaķi. Kurš tos baros?');
     for (var i = 0; i < Math.min(8, Math.log2(zaki)); i++) met(ZAKIS.replace(/KR/g, ZK[Math.floor(Math.random() * 4)]), 68, 93, 55 + Math.random() * 22, 'zakis-lec');
   };
