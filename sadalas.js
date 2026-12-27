@@ -33,10 +33,25 @@ window.PASAKUMI = {
     d.addEventListener('close', function () { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); });
   });
   addEventListener('hashchange', function () { atver(location.hash.slice(1)); });
-  atver(location.hash.slice(1));
 
   // Eglīte: bumbas iedegas, kad uz tām uzspiež
   document.querySelectorAll('#eglites .bumba').forEach(function (b) { b.addEventListener('click', function () { b.classList.toggle('deg'); }); });
+
+  // Eglīte pārvēršas: eglīte, palma, kaktuss, saldējums un atkal eglīte
+  var FORMAS = ['eglite', 'palma', 'kaktuss', 'saldejums'], NAK = { eglite: 'Pārvērst par palmu', palma: 'Pārvērst par kaktusu', kaktuss: 'Pārvērst par saldējumu', saldejums: 'Atpakaļ par eglīti' };
+  var egl = $('#eglites'), laiks = 0;
+  function forma(f) {
+    egl.dataset.forma = f; $('#parverst').textContent = NAK[f];
+    var k = $('.koks', egl); k.classList.remove('puf'); k.getBoundingClientRect(); k.classList.add('puf');
+  }
+  function nakama() { clearTimeout(laiks); forma(FORMAS[(FORMAS.indexOf(egl.dataset.forma) + 1) % FORMAS.length]); }
+  $('#parverst').onclick = nakama;
+  $('.koks', egl).addEventListener('click', function (e) { if (!e.target.closest('.bumba')) nakama(); });
+  new MutationObserver(function () {
+    clearTimeout(laiks);
+    if (egl.open) laiks = setTimeout(nakama, 1100); else forma('eglite');
+  }).observe(egl, { attributes: true, attributeFilter: ['open'] });
+  $('#parverst').textContent = NAK.eglite;
 
   // Sarkanā aploksne
   var NOVELEJUMI = ['Lai kabatas pilnas un domas vieglas!', 'Lai katrs stāsts beidzas labāk, nekā sākās!', 'Lai veselība turas kā priede!',
@@ -48,4 +63,6 @@ window.PASAKUMI = {
   // Ķīniešu Jaunais gads: 2027. gada 6. februāris
   var dienas = Math.ceil((Date.UTC(2027, 1, 6) - Date.now()) / 864e5), pe = dienas % 10 === 1 && dienas % 100 !== 11;
   $('#dienas').textContent = dienas > 0 ? 'Līdz Kazas gadam ' + (pe ? 'palikusi ' : 'palikušas ') + dienas + (pe ? ' diena.' : ' dienas.') : 'Kazas gads ir klāt!';
+
+  atver(location.hash.slice(1));
 })();

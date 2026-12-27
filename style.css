@@ -172,7 +172,20 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .attels svg{width:min(100%,290px);height:auto}
 .s-eglites .attels{background:repeating-conic-gradient(#0d4f63 0 10deg,#136a80 10deg 20deg)}
 .s-eglites .bumba{cursor:pointer;animation:none}.s-eglites .bumba.deg{filter:drop-shadow(0 0 7px #fff7b0) brightness(1.5)}
-.s-eglites .zvaigzne{animation:mirgo 2.4s infinite}
+.s-eglites .zvaigzne{animation:spid 1.6s infinite alternate}@keyframes spid{to{filter:drop-shadow(0 0 7px #fff7b0) brightness(1.25)}}
+/* Eglītes pārvērtības */
+.koks{overflow:visible;cursor:pointer}
+.forma{opacity:0;transform:scale(.3,.1);transform-origin:75px 196px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .18s;pointer-events:none}
+[data-forma=eglite] .f-eglite,[data-forma=palma] .f-palma,[data-forma=kaktuss] .f-kaktuss,[data-forma=saldejums] .f-saldejums{opacity:1;transform:none;pointer-events:auto}
+.koks .bumba,.koks .zvaigzne{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+[data-forma=palma] .bumba:nth-child(1){transform:translate(-48px,-19px)}[data-forma=palma] .bumba:nth-child(2){transform:translate(48px,-46px)}[data-forma=palma] .bumba:nth-child(3){transform:translate(-48px,-16px)}[data-forma=palma] .bumba:nth-child(4){transform:translate(18px,-57px)}[data-forma=palma] .bumba:nth-child(5){transform:translate(25px,-72px)}[data-forma=palma] .bumba:nth-child(6){transform:translate(41px,-54px)}
+[data-forma=kaktuss] .bumba:nth-child(1){transform:translate(7px,-7px)}[data-forma=kaktuss] .bumba:nth-child(2){transform:translate(32px,-26px)}[data-forma=kaktuss] .bumba:nth-child(3){transform:translate(-32px,-18px)}[data-forma=kaktuss] .bumba:nth-child(4){transform:translate(-1px,5px)}[data-forma=kaktuss] .bumba:nth-child(5){transform:translate(28px,-40px)}[data-forma=kaktuss] .bumba:nth-child(6){transform:translate(-30px,-20px)}
+[data-forma=saldejums] .bumba:nth-child(1){transform:translate(-10px,-33px)}[data-forma=saldejums] .bumba:nth-child(2){transform:translate(14px,-18px)}[data-forma=saldejums] .bumba:nth-child(3){transform:translate(-16px,-30px)}[data-forma=saldejums] .bumba:nth-child(4){transform:translate(-2px,-68px)}[data-forma=saldejums] .bumba:nth-child(5){transform:translate(14px,-54px)}[data-forma=saldejums] .bumba:nth-child(6){transform:translate(-10px,-92px)}
+[data-forma=palma] .zvaigzne{transform:translate(9px,-4px)}[data-forma=kaktuss] .zvaigzne{transform:translateY(-3px)}[data-forma=saldejums] .zvaigzne{transform:translateY(-12px)}
+.puf{animation:puf .5s}
+@keyframes puf{30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.08)}}
+.s-eglites .attels{--a:#0d4f63;--b:#136a80;background:repeating-conic-gradient(var(--a) 0 10deg,var(--b) 10deg 20deg)!important}
+[data-forma=palma] .attels{--a:#39b8e0;--b:#63cdec}[data-forma=kaktuss] .attels{--a:#f9a94b;--b:#fdbd6d}[data-forma=saldejums] .attels{--a:#b48be8;--b:#c6a5f0}
 .s-blocins{border-radius:18px;background:#1d1d22;border-width:0;padding:18px 18px 18px 40px}
 .s-blocins[open]{grid-template-columns:1fr 1.05fr;width:min(1080px,calc(100vw - 24px))}
 .s-blocins .saturs{align-self:stretch;min-height:560px;padding-left:84px;color:#000;background:linear-gradient(90deg,transparent 58px,#e0222b 58px 60px,transparent 60px),repeating-linear-gradient(#fff 0 33px,#9fc4dc 33px 35px);line-height:35px;border-radius:0 10px 10px 0}
