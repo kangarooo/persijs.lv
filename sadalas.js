@@ -121,9 +121,22 @@ window.PASAKUMI = {
     n = (n + 1) % NOVELEJUMI.length; var k = $('.novelejums'); $('span', k).textContent = NOVELEJUMI[n];
     k.classList.remove('nak'); void k.offsetWidth; k.classList.add('nak');
   };
-  // Ķīniešu Jaunais gads: 2027. gada 6. februāris
-  var dienas = Math.ceil((Date.UTC(2027, 1, 6) - Date.now()) / 864e5), pe = dienas % 10 === 1 && dienas % 100 !== 11;
-  $('#dienas').textContent = dienas > 0 ? 'Līdz Kazas gadam ' + (pe ? 'palikusi ' : 'palikušas ') + dienas + (pe ? ' diena.' : ' dienas.') : 'Kazas gads ir klāt!';
+  // Ķīniešu Jaunais gads: skaita pats līdz nākamajam datumam (pusnakts Rīgā)
+  var GADI = [['2027-02-06', 'Kazas'], ['2028-01-26', 'Pērtiķa'], ['2029-02-13', 'Gaiļa'], ['2030-02-03', 'Suņa'], ['2031-01-23', 'Cūkas'], ['2032-02-11', 'Žurkas'], ['2033-01-31', 'Vērša'], ['2034-02-19', 'Tīģera'], ['2035-02-08', 'Zaķa'], ['2036-01-28', 'Pūķa']];
+  var zime = document.createElement('span'); zime.className = 'atlicis'; $('.l3 .ikona').append(zime);
+  function vards(n, viens, daudz) { return n % 10 === 1 && n % 100 !== 11 ? viens : daudz; }
+  function skaiti() {
+    var tagad = Date.now(), g = null, i, sak;
+    for (i = 0; i < GADI.length && !g; i++) { sak = Date.parse(GADI[i][0] + 'T00:00:00+02:00'); if (tagad < sak + 864e5) g = GADI[i]; }
+    zime.hidden = !g; $('#skaititajs').hidden = !g || tagad >= sak; $('#dienas').hidden = !g; if (!g) return;
+    if (tagad >= sak) { $('#dienas').textContent = 'Šodien sākas ' + g[1] + ' gads!'; zime.textContent = 'Šodien!'; return; }
+    var s = Math.ceil((sak - tagad) / 1000), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    var n = [vards(v[0], 'diena', 'dienas'), vards(v[1], 'stunda', 'stundas'), vards(v[2], 'minūte', 'minūtes'), vards(v[3], 'sekunde', 'sekundes')];
+    $('#dienas').textContent = 'Līdz ' + g[1] + ' gadam, kas sākas ' + +g[0].slice(8) + '. ' + (g[0].slice(5, 7) === '01' ? 'janvārī' : 'februārī') + ', vēl:';
+    document.querySelectorAll('#skaititajs div').forEach(function (d, k) { d.firstChild.textContent = v[k]; d.lastChild.textContent = n[k]; });
+    zime.textContent = v[0] ? v[0] + ' d. ' + v[1] + ' st.' : v[1] + ' st. ' + v[2] + ' min';
+  }
+  skaiti(); setInterval(skaiti, 1000);
 
   atver(location.hash.slice(1));
 })();
