@@ -1,5 +1,10 @@
 window.VIDEO = [
  {
+  "id": "MhJtsPdaAAo",
+  "title": "1. stāsts “RAGANAS LÃSTS.” Stāstu izrāde: “Persijs Ğederts uzfilozofē, labi draugi komentē.”",
+  "date": "2026-12-28T20:06:34+00:00"
+ },
+ {
   "id": "-e1K3h7KcGo",
   "title": "8. stãsts: “1924. ..” Stāstnieks Persijs Ğederts.",
   "date": "2026-12-27T08:54:43+00:00"
