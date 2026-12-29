@@ -14,7 +14,7 @@
     var maja = $('.majup', josla), galva = $('img', maja);
 
     function merkis() {                                              // kur video stāvēs lielajā skatā; tas pats aprēķins ir style.css
-      var w = innerWidth, h = innerHeight, b = 74, vw = Math.min(w, (h - b) * 16 / 9); return { x: (w - vw) / 2, y: b + (h - b - vw * 9 / 16) / 2, w: vw };
+      var w = innerWidth, h = innerHeight, b = 74 + (parseFloat(getComputedStyle(root).getPropertyValue('--astravita-bar')) || 0), vw = Math.min(w, (h - b) * 16 / 9); return { x: (w - vw) / 2, y: b + (h - b - vw * 9 / 16) / 2, w: vw };
     }
     function lidz() { var v = video.getBoundingClientRect(), s = skat.getBoundingClientRect(), m = merkis(), k = m.w / v.width; return 'translate(' + (m.x - s.left - (v.left - s.left) * k) + 'px,' + (m.y - s.top - (v.top - s.top) * k) + 'px) scale(' + k + ')'; }
     function galvasVieta() { var a = aina.getBoundingClientRect(), k = a.width / 1920, r = root.dataset.tema === 'resnais'; return { left: a.left + (r ? 822 : 833) * k, top: a.top + 11 * k, width: (r ? 277 : 260) * k }; }

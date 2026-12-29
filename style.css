@@ -15,7 +15,7 @@ h1,h2,button,figcaption,.nr,.kanals{font-family:Bangers,Impact,sans-serif;font-w
 [data-tema=muskulotais] .r:not(.varonis),[data-tema=resnais] .m:not(.varonis){display:none}
 
 /* Skatuve. Ekrāna vieta aprēķināta no zīmējuma 1376 x 768 */
-.skatuve{width:min(100%,calc((100svh - 175px)*1.79));min-width:min(100%,760px);margin-inline:auto;container-type:inline-size}
+.skatuve{width:min(100%,calc((100svh - 175px - var(--astravita-bar,0px))*1.79));min-width:min(100%,760px);margin-inline:auto;container-type:inline-size}
 .aina{position:relative;aspect-ratio:1920/1072}
 .varonis{position:absolute;inset:0;width:100%;height:100%;display:block}
 .varonis{z-index:0;visibility:hidden}
@@ -161,7 +161,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .loto small{position:absolute;right:20px;bottom:11px;font:700 .8rem/1 Grandstander,sans-serif;background:#000;padding:3px 6px}
 .loto:hover .loto-poga{background:#ffe45c}
 .loto:hover .bumbas i{animation:lec .45s}.loto:hover .bumbas i:nth-of-type(2n){animation-delay:.07s}.loto:hover .bumbas i:nth-of-type(3n){animation-delay:.14s}
-.sakums .skatuve{width:min(100%,calc((100svh - 345px)*1.79))}
+.sakums .skatuve{width:min(100%,calc((100svh - 345px - var(--astravita-bar,0px))*1.79))}
 @media (max-width:1000px){.loto{flex-wrap:wrap;padding-bottom:34px}}
 
 /* Lietas sānos un to sadaļas */
@@ -327,7 +327,7 @@ h1 span{translate:calc(var(--px,0)*-1.6cqw) calc(var(--py,0)*-1.2cqw);transition
 .majup img{height:84px;width:auto;margin-top:-30px;flex:none;transform-origin:50% 90%;transition:transform .2s}
 .majup:hover:not(:disabled){background:#ffe45c;color:#000}.majup:hover img,.majup:focus-visible img{animation:pamaj .7s}
 @keyframes pamaj{25%{transform:translateY(-8px) rotate(-9deg)}60%{transform:translateY(-3px) rotate(8deg)}}
-body:not(.sakums) .skatuve{width:min(100%,calc((100svh - 265px)*1.79))}
+body:not(.sakums) .skatuve{width:min(100%,calc((100svh - 265px - var(--astravita-bar,0px))*1.79))}
 .augsa{grid-column:1/-1;position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px 14px 10px;background:#ffe45c;border-bottom:6px solid var(--tinte)}
 .augsa .majup{grid-column:2;margin:0;height:46px;font-size:1.5rem;border-width:4px;box-shadow:3px 3px 0 #000;padding:0 16px 0 8px}.augsa .majup img{height:66px;margin-top:-24px}.augsa .majup:hover{background:#fff}
 .augsa .aizvert{position:static;justify-self:end}
@@ -343,18 +343,18 @@ body:not(.sakums) .skatuve{width:min(100%,calc((100svh - 265px)*1.79))}
 .tumsa{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none}
 .skatuve.lido{z-index:45;transform-origin:0 0;will-change:transform}.skatuve.lido .lielak{visibility:hidden}
 .lido-galva{position:fixed;z-index:48;height:auto;transform-origin:0 0;pointer-events:none}
-.liela-josla{position:fixed;z-index:47;inset:0 0 auto;height:74px;display:grid;place-items:end center;pointer-events:none}.liela-josla[hidden]{display:none}
+.liela-josla{position:fixed;z-index:47;inset:var(--astravita-bar,0px) 0 auto;height:74px;display:grid;place-items:end center;pointer-events:none}.liela-josla[hidden]{display:none}
 .liela-josla .majup{pointer-events:auto;margin:0 0 7px;height:44px;font-size:1.5rem;border-width:4px;box-shadow:none;padding:0 16px 0 8px}.liela-josla .majup img{height:64px;margin-top:-24px}
 body.liels .scena .skatuve{position:fixed;inset:0;z-index:45;width:auto;min-width:0;max-width:none;margin:0;border:0;background:#000;container-type:normal;animation:none}
 body.liels .aina{position:absolute;inset:0;width:auto;margin:0;aspect-ratio:auto}
 body.liels :is(.varonis,.dzivs,.logi,.lielak,.skatuve h1){display:none}
 body.liels .ekrans{inset:0;width:auto;height:auto}
-body.liels .video{--w:min(100vw,(100dvh - 74px)*16/9);width:var(--w);left:calc(50vw - var(--w)/2);top:calc(74px + (100dvh - 74px - var(--w)*9/16)/2)}
-body.liels .ekrana-josla{inset:0 auto auto 20px;height:74px;width:calc(50vw - 110px);justify-content:start;font-size:1.1rem;overflow:hidden}
+body.liels .video{--w:min(100vw,(100dvh - 74px - var(--astravita-bar,0px))*16/9);width:var(--w);left:calc(50vw - var(--w)/2);top:calc(74px + var(--astravita-bar,0px) + (100dvh - 74px - var(--astravita-bar,0px) - var(--w)*9/16)/2)}
+body.liels .ekrana-josla{inset:var(--astravita-bar,0px) auto auto 20px;height:74px;width:calc(50vw - 110px);justify-content:start;font-size:1.1rem;overflow:hidden}
 body.liels #sniegs{visibility:hidden}
 .lido-ikona{position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}.lido-ikona svg{width:100%;height:100%;display:block;filter:drop-shadow(5px 5px 0 #000)}
 @media (max-width:760px){.lielak{right:auto;left:50%;translate:-50% 0;bottom:6px;font-size:1.05rem;white-space:nowrap;padding:.4em .6em .3em;border-width:3px;box-shadow:3px 3px 0 #000}body.liels .ekrana-josla{display:none}}
-.vadiba{width:min(100%,calc((100svh - 345px)*1.79));min-width:min(100%,760px);margin-inline:auto}
+.vadiba{width:min(100%,calc((100svh - 345px - var(--astravita-bar,0px))*1.79));min-width:min(100%,760px);margin-inline:auto}
 @media (min-width:761px) and (max-width:960px){.scena{grid-template-areas:"e s k" "b s c" "v v v" "o o o"}.vadiba{grid-template-columns:auto auto auto 1fr 104px 104px;gap:10px}.vadiba button{font-size:1.2rem}.temas label{width:104px}}
 @media (max-width:760px){.vadiba{width:100%;min-width:0}}
 #skaititajs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}#skaititajs[hidden],.atlicis[hidden]{display:none}
