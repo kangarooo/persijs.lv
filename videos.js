@@ -1,5 +1,10 @@
 window.VIDEO = [
  {
+  "id": "RQpV3Xj8OwI",
+  "title": "Ekstenciālie jautājumi un atbildes uz tiem... 30.12.2026. “Persijs Ģederts paśrealizējas.”",
+  "date": "2026-12-30T05:24:00+00:00"
+ },
+ {
   "id": "MhJtsPdaAAo",
   "title": "1. stāsts “RAGANAS LÃSTS.” Stāstu izrāde: “Persijs Ğederts uzfilozofē, labi draugi komentē.”",
   "date": "2026-12-28T20:06:34+00:00"
