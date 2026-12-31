@@ -1,5 +1,10 @@
 window.VIDEO = [
  {
+  "id": "sVBXg9YVtjs",
+  "title": "Zeķes stāvoklis... 31.12.2026. “Persijs Ģederts paśrealizējas.”",
+  "date": "2026-12-31T04:13:32+00:00"
+ },
+ {
   "id": "RQpV3Xj8OwI",
   "title": "Ekstenciālie jautājumi un atbildes uz tiem... 30.12.2026. “Persijs Ģederts paśrealizējas.”",
   "date": "2026-12-30T05:24:00+00:00"
