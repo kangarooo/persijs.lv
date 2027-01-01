@@ -1,12 +1,17 @@
 window.VIDEO = [
  {
+  "id": "bXBk0NX4cvQ",
+  "title": "01.01.2027. \" Ir klāt 2027. gada pašas pirmās pārdomas.\" “Persijs Ģederts pašrealizējas.”",
+  "date": "2027-01-01T05:37:40+00:00"
+ },
+ {
   "id": "sVBXg9YVtjs",
-  "title": "Zeķes stāvoklis... 31.12.2026. “Persijs Ģederts paśrealizējas.”",
+  "title": "31.12.2026. \"Zeķes stāvoklis...\" “Persijs Ģederts paśrealizējas.”",
   "date": "2026-12-31T04:13:32+00:00"
  },
  {
   "id": "RQpV3Xj8OwI",
-  "title": "Ekstenciālie jautājumi un atbildes uz tiem... 30.12.2026. “Persijs Ģederts paśrealizējas.”",
+  "title": "30.12.2026. \"Ekstenciālie jautājumi un atbildes uz tiem...\" “Persijs Ģederts paśrealizējas.”",
   "date": "2026-12-30T05:24:00+00:00"
  },
  {
